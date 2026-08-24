@@ -85,10 +85,10 @@ export class Dashboard implements OnInit {
       )
       .subscribe({
         next: (users) => {
-
           if (!users || users.length === 0) {
             this.loading = false;
-            localStorage.clear();
+            localStorage.removeItem('userId');
+            localStorage.removeItem('userEmail');
             this.router.navigate(['/login']);
             return;
           }
@@ -103,6 +103,11 @@ export class Dashboard implements OnInit {
           localStorage.setItem(
             'userEmail',
             this.user.email
+          );
+
+          localStorage.setItem(
+            'userPoints',
+            String(Number(this.user.points) || 0)
           );
 
           this.recyclingPoints =
@@ -128,31 +133,22 @@ export class Dashboard implements OnInit {
       )
       .subscribe({
         next: (data) => {
-
           this.requests = data || [];
-
           this.calculateStatistics();
-
           this.loading = false;
         },
 
         error: (error) => {
-          console.error(
-            'Could not load requests:',
-            error
-          );
+          console.error('Could not load requests:', error);
 
           this.requests = [];
-
           this.calculateStatistics();
-
           this.loading = false;
         }
       });
   }
 
   calculateStatistics(): void {
-
     this.totalRequests =
       this.requests.length;
 
@@ -165,7 +161,6 @@ export class Dashboard implements OnInit {
     this.collectedWaste =
       this.requests.reduce(
         (total, request) => {
-
           const quantity =
             Number(request.actualQuantity) > 0
               ? Number(request.actualQuantity)
@@ -193,7 +188,6 @@ export class Dashboard implements OnInit {
   }
 
   getWasteQuantity(type: string): number {
-
     return this.requests
       .filter(
         request =>
@@ -202,7 +196,6 @@ export class Dashboard implements OnInit {
       )
       .reduce(
         (total, request) => {
-
           const quantity =
             Number(request.actualQuantity) > 0
               ? Number(request.actualQuantity)
@@ -215,7 +208,6 @@ export class Dashboard implements OnInit {
   }
 
   getProgress(): number {
-
     const goal = 200;
 
     if (this.collectedWaste <= 0) {
@@ -231,9 +223,7 @@ export class Dashboard implements OnInit {
   }
 
   getStatusClass(status: string): string {
-
     switch (status?.toLowerCase()) {
-
       case 'pending':
         return 'status-pending';
 
@@ -287,7 +277,6 @@ export class Dashboard implements OnInit {
   goToMyPoints(): void {
     this.router.navigate(['/my-points']);
   }
-  
 
   goToFaq(): void {
     this.router.navigate(['/faq']);
@@ -302,10 +291,10 @@ export class Dashboard implements OnInit {
   }
 
   logout(): void {
-
     localStorage.removeItem('accessToken');
     localStorage.removeItem('userEmail');
     localStorage.removeItem('userId');
+    localStorage.removeItem('userPoints');
 
     this.router.navigate(['/login']);
   }

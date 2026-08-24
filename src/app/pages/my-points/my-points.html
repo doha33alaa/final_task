@@ -1,361 +1,248 @@
-<div class="my-points-page">
+<div class="page">
 
-  <nav class="navbar navbar-light bg-white border-bottom px-4 py-3">
+  <!-- Header -->
+  <header class="topbar">
 
-    <div class="container-fluid">
+    <button
+      type="button"
+      class="back-btn"
+      (click)="goToDashboard()">
 
-      <button
-        class="btn btn-light"
-        type="button"
-        (click)="goToDashboard()">
+      ← Dashboard
 
-        <i class="bx bx-arrow-back"></i>
-        Dashboard
+    </button>
 
-      </button>
 
-      <div class="d-flex align-items-center gap-2">
+    <div class="brand">
 
-        <img
-          src="images/logo.png"
-          alt="Smart Waste"
-          class="logo-image">
+      <img
+        src="images/logo.png"
+        alt="Smart Waste">
 
-        <strong class="text-success">
-          Smart Waste
-        </strong>
-
-      </div>
+      <span>
+        Smart Waste
+      </span>
 
     </div>
 
-  </nav>
+  </header>
 
 
-  <main class="container py-4">
+  <!-- Main -->
+  <main class="content">
 
-    <div class="mb-4">
+    <div class="breadcrumb">
+      Dashboard / My Points
+    </div>
 
-      <div class="text-success small mb-1">
-        Dashboard &nbsp;/&nbsp; My Points
+    <h1>
+      My Points
+    </h1>
+
+    <p class="subtitle">
+      Track your recycling points and rewards progress.
+    </p>
+
+
+    <!-- Stats -->
+    <section class="stats-grid">
+
+      <!-- Available -->
+      <div class="stat-card">
+
+        <div class="stat-icon green-icon">
+          🪙
+        </div>
+
+        <p>
+          Available Points
+        </p>
+
+        <h2 class="green-number">
+          {{ availablePoints }}
+        </h2>
+
       </div>
 
-      <h1 class="fw-bold mb-1">
-        My Points
-      </h1>
 
-      <p class="text-muted mb-0">
-        Track your recycling points and see how you earned them.
+      <!-- Earned -->
+      <div class="stat-card">
+
+        <div class="stat-icon blue-icon">
+          📈
+        </div>
+
+        <p>
+          Total Earned
+        </p>
+
+        <h2>
+          {{ totalEarned }}
+        </h2>
+
+      </div>
+
+
+      <!-- Redeemed -->
+      <div class="stat-card">
+
+        <div class="stat-icon orange-icon">
+          🎁
+        </div>
+
+        <p>
+          Total Redeemed
+        </p>
+
+        <h2>
+          {{ totalRedeemed }}
+        </h2>
+
+      </div>
+
+    </section>
+
+
+    <!-- Progress -->
+    <section class="progress-card">
+
+      <div class="progress-header">
+
+        <div>
+
+          <h2>
+            Rewards Progress
+          </h2>
+
+          <p>
+            Keep recycling to unlock your next reward.
+          </p>
+
+        </div>
+
+
+        <button
+          type="button"
+          class="rewards-btn"
+          (click)="goToRewards()">
+
+          🎁 Rewards
+
+        </button>
+
+      </div>
+
+
+      <div class="progress-labels">
+
+        <span>
+          {{ availablePoints }} points
+        </span>
+
+        <span>
+          {{ nextRewardPoints }} points
+        </span>
+
+      </div>
+
+
+      <div class="progress-track">
+
+        <div
+          class="progress-fill"
+          [style.width.%]="progressPercentage">
+        </div>
+
+      </div>
+
+
+      <p class="remaining">
+
+        {{ pointsToNextReward }}
+
+        more points needed for your next reward.
+
       </p>
 
-    </div>
+    </section>
 
 
-    <div
-      *ngIf="errorMessage"
-      class="alert alert-danger">
+    <!-- History -->
+    <section class="history-card">
 
-      {{ errorMessage }}
+      <div class="history-header">
 
-    </div>
+        <div>
 
+          <h2>
+            Points History
+          </h2>
 
-    <div *ngIf="!errorMessage">
-
-
-      <!-- POINTS SUMMARY -->
-
-      <div class="row g-4 mb-4">
-
-
-        <div class="col-12 col-md-6 col-lg-3">
-
-          <div class="card border-0 shadow-sm h-100">
-
-            <div class="card-body">
-
-              <div class="d-flex justify-content-between">
-
-                <div>
-
-                  <p class="text-muted mb-2">
-                    Available Points
-                  </p>
-
-                  <h2 class="fw-bold text-success mb-0">
-                    {{ availablePoints }}
-                  </h2>
-
-                </div>
-
-                <div class="points-icon green">
-                  <i class="bx bx-coin-stack"></i>
-                </div>
-
-              </div>
-
-            </div>
-
-          </div>
+          <p>
+            Your earned points from recycling requests.
+          </p>
 
         </div>
 
 
-        <div class="col-12 col-md-6 col-lg-3">
+        <button
+          type="button"
+          class="rewards-btn"
+          (click)="goToRewards()">
 
-          <div class="card border-0 shadow-sm h-100">
+          🎁 View Rewards
 
-            <div class="card-body">
-
-              <div class="d-flex justify-content-between">
-
-                <div>
-
-                  <p class="text-muted mb-2">
-                    Total Earned
-                  </p>
-
-                  <h2 class="fw-bold mb-0">
-                    {{ totalEarned }}
-                  </h2>
-
-                </div>
-
-                <div class="points-icon blue">
-                  <i class="bx bx-trending-up"></i>
-                </div>
-
-              </div>
-
-            </div>
-
-          </div>
-
-        </div>
-
-
-        <div class="col-12 col-md-6 col-lg-3">
-
-          <div class="card border-0 shadow-sm h-100">
-
-            <div class="card-body">
-
-              <div class="d-flex justify-content-between">
-
-                <div>
-
-                  <p class="text-muted mb-2">
-                    Total Redeemed
-                  </p>
-
-                  <h2 class="fw-bold mb-0">
-                    {{ totalRedeemed }}
-                  </h2>
-
-                </div>
-
-                <div class="points-icon orange">
-                  <i class="bx bx-gift"></i>
-                </div>
-
-              </div>
-
-            </div>
-
-          </div>
-
-        </div>
-
-
-        <div class="col-12 col-md-6 col-lg-3">
-
-          <div class="card border-0 shadow-sm h-100">
-
-            <div class="card-body">
-
-              <div class="d-flex justify-content-between">
-
-                <div>
-
-                  <p class="text-muted mb-2">
-                    Next Reward
-                  </p>
-
-                  <h2 class="fw-bold mb-0">
-                    {{ nextRewardPoints }}
-                  </h2>
-
-                  <small class="text-muted">
-                    points needed
-                  </small>
-
-                </div>
-
-                <div class="points-icon purple">
-                  <i class="bx bx-trophy"></i>
-                </div>
-
-              </div>
-
-            </div>
-
-          </div>
-
-        </div>
+        </button>
 
       </div>
 
 
-      <!-- NEXT REWARD -->
+      <!-- Empty -->
+      <div
+        *ngIf="pointHistory.length === 0"
+        class="empty-history">
 
-      <div class="card border-0 shadow-sm mb-4">
+        No points history yet.
 
-        <div class="card-body p-4">
+      </div>
 
-          <div class="d-flex justify-content-between align-items-center mb-2">
 
-            <div>
+      <!-- History -->
+      <div
+        *ngIf="pointHistory.length > 0"
+        class="history-list">
 
-              <h4 class="fw-bold mb-1">
-                Next Reward
-              </h4>
+        <div
+          class="history-item"
+          *ngFor="let item of pointHistory">
 
-              <p class="text-muted mb-0">
-                Keep recycling to unlock your next reward.
-              </p>
+          <div class="history-icon">
+            ↗
+          </div>
 
-            </div>
+          <div class="history-info">
 
-            <span class="badge bg-success">
-              {{ nextRewardPoints }} Points
+            <strong>
+              {{ item.description }}
+            </strong>
+
+            <span>
+              {{ item.date | date:'mediumDate' }}
             </span>
 
           </div>
 
+          <strong class="history-points">
 
-          <div class="progress my-3">
+            +{{ item.points }}
 
-            <div
-              class="progress-bar bg-success"
-              role="progressbar"
-              [style.width.%]="progressPercentage">
-            </div>
-
-          </div>
-
-
-          <div class="d-flex justify-content-between">
-
-            <small class="text-muted">
-              {{ availablePoints }} points
-            </small>
-
-            <small class="text-muted">
-              {{ pointsToNextReward }} points remaining
-            </small>
-
-          </div>
+          </strong>
 
         </div>
 
       </div>
 
-
-      <!-- POINT HISTORY -->
-
-      <div class="card border-0 shadow-sm">
-
-        <div class="card-body p-0">
-
-          <div class="p-4 border-bottom d-flex justify-content-between align-items-center">
-
-            <div>
-
-              <h4 class="fw-bold mb-1">
-                Points History
-              </h4>
-
-              <p class="text-muted mb-0">
-                Your earned points from recycling requests.
-              </p>
-
-            </div>
-
-            <button
-              class="btn btn-outline-success"
-              type="button"
-              (click)="goToRewards()">
-
-              <i class="bx bx-gift"></i>
-              View Rewards
-
-            </button>
-
-          </div>
-
-
-          <div
-            *ngIf="pointHistory.length === 0"
-            class="text-center py-5">
-
-            <div class="mb-3">
-
-              <i
-                class="bx bx-coin-stack"
-                style="font-size: 50px; color: #079447;">
-              </i>
-
-            </div>
-
-            <h5 class="fw-bold">
-              No Points History
-            </h5>
-
-            <p class="text-muted mb-0">
-              Complete recycling requests to earn points.
-            </p>
-
-          </div>
-
-
-          <div
-            *ngIf="pointHistory.length > 0"
-            class="list-group list-group-flush">
-
-            <div
-              class="list-group-item p-4"
-              *ngFor="let item of pointHistory">
-
-              <div class="d-flex justify-content-between align-items-center">
-
-                <div>
-
-                  <h6 class="fw-bold mb-1">
-                    {{ item.description }}
-                  </h6>
-
-                  <small class="text-muted">
-                    {{ item.date }}
-                  </small>
-
-                </div>
-
-                <strong class="text-success">
-                  +{{ item.points }} points
-                </strong>
-
-              </div>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-
-
-    </div>
+    </section>
 
   </main>
 

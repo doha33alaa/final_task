@@ -2,13 +2,14 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
+import { catchError, of, timeout } from 'rxjs';
 
 interface User {
   id: number;
   name: string;
   email: string;
   role: string;
-  points?: number;
+  points: number;
 }
 
 interface RequestItem {
@@ -47,12 +48,15 @@ export class MyPoints implements OnInit {
     name: '',
     email: '',
     role: 'citizen',
-    points: 0
+    points: Number(localStorage.getItem('userPoints')) || 0
   };
 
   requests: RequestItem[] = [];
 
+  // IMPORTANT:
+  // Never block the page.
   loading = false;
+
   errorMessage = '';
 
   totalEarned = 0;
@@ -66,185 +70,110 @@ export class MyPoints implements OnInit {
   ) {}
 
   ngOnInit(): void {
+
+    // Page opens immediately.
+    this.loading = false;
+
+    // API works in background.
     this.loadUser();
+
   }
 
   loadUser(): void {
 
-    this.errorMessage = '';
-
     const userId = localStorage.getItem('userId');
-    const email = localStorage.getItem('userEmail');
 
-    console.log('My Points userId:', userId);
-    console.log('My Points email:', email);
-
-    if (userId) {
-      this.getUserById(userId);
+    // No user?
+    // Keep page visible.
+    if (!userId) {
       return;
     }
 
-    if (email) {
-      this.getUserByEmail(email);
-      return;
-    }
-
-    this.errorMessage = 'Please login first.';
-  }
-
-  getUserById(id: string): void {
-
     this.http
-      .get<User>(`${this.apiUrl}/users/${id}`)
-      .subscribe({
-
-        next: (user) => {
-
-          console.log(
-            'My Points current user:',
-            user
-          );
-
-          this.user = {
-            ...user,
-            points: Number(user.points) || 0
-          };
-
-          console.log(
-            'My Points available:',
-            this.user.points
-          );
-
-          this.calculatePoints();
-          this.loadRequests();
-
-        },
-
-        error: (error) => {
-
-          console.error(
-            'My Points user error:',
-            error
-          );
-
-          this.errorMessage =
-            'Could not load your points.';
-
-        }
-
-      });
-  }
-
-  getUserByEmail(email: string): void {
-
-    this.http
-      .get<User[]>(
-        `${this.apiUrl}/users?email=${encodeURIComponent(email)}`
+      .get<User>(
+        `${this.apiUrl}/users/${userId}`
       )
-      .subscribe({
+      .pipe(
+        timeout(3000),
 
-        next: (users) => {
-
-          console.log(
-            'My Points users:',
-            users
-          );
-
-          if (!users || users.length === 0) {
-
-            this.errorMessage =
-              'User not found.';
-
-            return;
-          }
-
-          this.user = {
-            ...users[0],
-            points: Number(users[0].points) || 0
-          };
-
-          localStorage.setItem(
-            'userId',
-            String(this.user.id)
-          );
-
-          console.log(
-            'My Points available:',
-            this.user.points
-          );
-
-          this.calculatePoints();
-          this.loadRequests();
-
-        },
-
-        error: (error) => {
+        catchError(error => {
 
           console.error(
-            'My Points email error:',
+            'User error:',
             error
           );
 
-          this.errorMessage =
-            'Could not connect to the server.';
+          return of(null);
 
+        })
+      )
+      .subscribe(user => {
+
+        if (!user) {
+          return;
         }
+
+        this.user = {
+          ...user,
+          points: Number(user.points) || 0
+        };
+
+        localStorage.setItem(
+          'userPoints',
+          String(this.user.points)
+        );
+
+        // Load requests after user.
+        this.loadRequests();
 
       });
   }
 
   loadRequests(): void {
 
+    if (!this.user.id) {
+      return;
+    }
+
     this.http
       .get<RequestItem[]>(
         `${this.apiUrl}/requests?userId=${this.user.id}`
       )
-      .subscribe({
+      .pipe(
+        timeout(3000),
 
-        next: (requests) => {
-
-          this.requests = Array.isArray(requests)
-            ? requests
-            : [];
-
-          this.calculatePoints();
-
-          this.loading = false;
-
-        },
-
-        error: (error) => {
+        catchError(error => {
 
           console.error(
-            'My Points requests error:',
+            'Requests error:',
             error
           );
 
-          this.requests = [];
+          // If requests fail,
+          // just show empty history.
+          return of([]);
 
-          this.pointHistory = [];
+        })
+      )
+      .subscribe(requests => {
 
-          this.totalEarned = 0;
+        this.requests =
+          Array.isArray(requests)
+            ? requests
+            : [];
 
-          this.totalRedeemed = 0;
-
-          this.loading = false;
-
-        }
+        this.calculatePoints();
 
       });
   }
 
   calculatePoints(): void {
 
-    this.user.points =
-      Number(this.user.points) || 0;
-
-    const completedRequests =
-      this.requests.filter(request => {
+    this.totalEarned = this.requests
+      .filter(request => {
 
         const status =
-          String(request?.status ?? '')
+          String(request.status || '')
             .trim()
             .toLowerCase();
 
@@ -253,54 +182,48 @@ export class MyPoints implements OnInit {
           status === 'collected'
         );
 
-      });
-
-    this.totalEarned =
-      completedRequests.reduce(
-        (total, request) => {
-
-          return total +
-            (Number(request?.points) || 0);
-
-        },
+      })
+      .reduce(
+        (total, request) =>
+          total +
+          (Number(request.points) || 0),
         0
       );
 
-    this.totalRedeemed =
-      Math.max(
-        this.totalEarned -
-        this.user.points,
-        0
-      );
+    if (this.totalEarned === 0) {
+      this.totalEarned = this.user.points;
+    }
 
-    this.pointHistory =
-      completedRequests
-        .map(request => ({
+    this.totalRedeemed = 0;
 
-          date:
-            request?.preferredDate || '',
+    this.pointHistory = this.requests
+      .filter(request => {
 
-          description:
-            `Recycling ${request?.wasteType || 'Waste'} - ${Number(request?.quantity) || 0} kg`,
+        const status =
+          String(request.status || '')
+            .trim()
+            .toLowerCase();
 
-          points:
-            Number(request?.points) || 0,
+        return (
+          status === 'completed' ||
+          status === 'collected'
+        );
 
-          type:
-            'earned' as const
+      })
+      .map(request => ({
 
-        }))
-        .sort((a, b) => {
+        date: request.preferredDate || '',
 
-          const dateA =
-            new Date(a.date).getTime() || 0;
+        description:
+          `Recycling ${request.wasteType || 'Waste'} - ${Number(request.quantity) || 0} kg`,
 
-          const dateB =
-            new Date(b.date).getTime() || 0;
+        points:
+          Number(request.points) || 0,
 
-          return dateB - dateA;
+        type: 'earned' as const
 
-        });
+      }));
+
   }
 
   get availablePoints(): number {
@@ -322,13 +245,12 @@ export class MyPoints implements OnInit {
       500
     ];
 
-    const next =
+    return (
       rewards.find(
         points =>
           points > this.availablePoints
-      );
-
-    return next || 500;
+      ) || 500
+    );
 
   }
 
@@ -359,18 +281,11 @@ export class MyPoints implements OnInit {
   }
 
   goToDashboard(): void {
-
-    this.router.navigate([
-      '/dashboard'
-    ]);
-
+    this.router.navigate(['/dashboard']);
   }
 
   goToRewards(): void {
-
-    this.router.navigate([
-      '/rewards'
-    ]);
-
+    this.router.navigate(['/rewards']);
   }
+
 }
