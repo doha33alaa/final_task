@@ -46,6 +46,14 @@
       "name": "Admin",
       "role": "admin",
       "id": 6
+    },
+    {
+      "email": "dohaalaa11@gmail.com",
+      "password": "$2a$10$iL1Q2PZmVyqroLwfdn8U0uRSGy54o9NeZrYYsHtzAaBGAyD7oHdNW",
+      "name": "doha",
+      "role": "citizen",
+      "points": 0,
+      "id": 7
     }
   ],
   "wasteCategories": [
@@ -158,6 +166,18 @@
       "status": "cancelled",
       "points": 0,
       "id": 6
+    },
+    {
+      "userId": 7,
+      "wasteType": "Glass",
+      "quantity": 11,
+      "actualQuantity": 0,
+      "pickupAddress": "كفر الشيخ",
+      "preferredDate": "2026-09-28",
+      "notes": "",
+      "status": "pending",
+      "points": 0,
+      "id": 7
     }
   ],
   "notifications": []

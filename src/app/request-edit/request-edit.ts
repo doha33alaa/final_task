@@ -8,6 +8,7 @@ import {
 } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { ActivatedRoute, Router } from '@angular/router';
+import { catchError, of, timeout } from 'rxjs';
 
 interface RequestItem {
   id: number;
@@ -40,7 +41,6 @@ export class EditRequest implements OnInit {
 
   editForm: FormGroup;
 
-  loading = true;
   saving = false;
 
   errorMessage = '';
@@ -52,7 +52,9 @@ export class EditRequest implements OnInit {
     private route: ActivatedRoute,
     private router: Router
   ) {
+
     this.editForm = this.fb.group({
+
       wasteType: [
         '',
         Validators.required
@@ -79,102 +81,145 @@ export class EditRequest implements OnInit {
         Validators.required
       ],
 
-      notes: [
-        ''
-      ]
+      notes: ['']
+
     });
+
   }
 
   ngOnInit(): void {
-    console.log('EDIT REQUEST COMPONENT LOADED');
+
+    console.log('NEW EDIT REQUEST VERSION');
 
     this.loadRequest();
+
   }
 
   loadRequest(): void {
-    console.log('START LOADING EDIT REQUEST');
 
-    this.loading = true;
+    this.request = null;
     this.errorMessage = '';
+    this.successMessage = '';
 
-    const id = this.route.snapshot.paramMap.get('id');
+    const id =
+      this.route.snapshot.paramMap.get('id');
 
-    console.log('EDIT ID:', id);
+    console.log('REQUEST ID:', id);
 
     if (!id) {
-      this.loading = false;
-      this.errorMessage = 'Request ID not found.';
+
+      this.errorMessage =
+        'Request ID not found.';
+
       return;
+
     }
 
-    const url = `${this.apiUrl}/requests/${id}`;
+    this.http
+      .get<RequestItem>(
+        `${this.apiUrl}/requests/${id}`
+      )
+      .pipe(
 
-    console.log('EDIT REQUEST URL:', url);
+        timeout(5000),
 
-    this.http.get<RequestItem>(url).subscribe({
-      next: (data) => {
-        console.log('EDIT REQUEST DATA:', data);
+        catchError(error => {
+
+          console.error(
+            'LOAD REQUEST ERROR:',
+            error
+          );
+
+          this.errorMessage =
+            'Could not load request details.';
+
+          return of(null);
+
+        })
+
+      )
+      .subscribe(data => {
+
+        if (!data) {
+          return;
+        }
+
+        console.log(
+          'REQUEST LOADED:',
+          data
+        );
 
         this.request = data;
 
         this.editForm.patchValue({
-          wasteType: data.wasteType,
-          quantity: data.quantity,
-          pickupAddress: data.pickupAddress,
-          preferredDate: this.formatDateForInput(
-            data.preferredDate
-          ),
-          notes: data.notes || ''
+
+          wasteType:
+            data.wasteType || '',
+
+          quantity:
+            Number(data.quantity) || 1,
+
+          pickupAddress:
+            data.pickupAddress || '',
+
+          preferredDate:
+            this.formatDateForInput(
+              data.preferredDate
+            ),
+
+          notes:
+            data.notes || ''
+
         });
 
-        this.loading = false;
+      });
 
-        console.log('EDIT LOADING FINISHED');
-      },
-
-      error: (error) => {
-        console.error(
-          'EDIT REQUEST ERROR:',
-          error
-        );
-
-        this.loading = false;
-
-        this.errorMessage =
-          'Could not load request details.';
-      }
-    });
   }
 
   formatDateForInput(date: string): string {
+
     if (!date) {
       return '';
     }
 
-    if (/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    if (
+      /^\d{4}-\d{2}-\d{2}$/.test(date)
+    ) {
+
       return date;
+
     }
 
-    const parsedDate = new Date(date);
+    const parsedDate =
+      new Date(date);
 
-    if (isNaN(parsedDate.getTime())) {
+    if (
+      isNaN(parsedDate.getTime())
+    ) {
+
       return '';
+
     }
 
-    const year = parsedDate.getFullYear();
+    const year =
+      parsedDate.getFullYear();
 
-    const month = String(
-      parsedDate.getMonth() + 1
-    ).padStart(2, '0');
+    const month =
+      String(
+        parsedDate.getMonth() + 1
+      ).padStart(2, '0');
 
-    const day = String(
-      parsedDate.getDate()
-    ).padStart(2, '0');
+    const day =
+      String(
+        parsedDate.getDate()
+      ).padStart(2, '0');
 
     return `${year}-${month}-${day}`;
+
   }
 
   isInvalid(controlName: string): boolean {
+
     const control =
       this.editForm.get(controlName);
 
@@ -186,68 +231,66 @@ export class EditRequest implements OnInit {
         control.touched
       )
     );
+
   }
 
   saveChanges(): void {
-    this.successMessage = '';
+
     this.errorMessage = '';
+    this.successMessage = '';
 
     if (this.editForm.invalid) {
+
       this.editForm.markAllAsTouched();
+
       return;
+
     }
 
     if (!this.request) {
+
       this.errorMessage =
         'Request data is not available.';
+
       return;
+
     }
 
     this.saving = true;
 
-    const formValue = this.editForm.value;
+    const value =
+      this.editForm.value;
 
     const updatedData = {
-      wasteType: formValue.wasteType,
-      quantity: Number(formValue.quantity),
-      pickupAddress: formValue.pickupAddress,
-      preferredDate: formValue.preferredDate,
-      notes: formValue.notes || ''
-    };
 
-    console.log(
-      'UPDATING REQUEST:',
-      updatedData
-    );
+      wasteType:
+        value.wasteType,
+
+      quantity:
+        Number(value.quantity),
+
+      pickupAddress:
+        value.pickupAddress,
+
+      preferredDate:
+        value.preferredDate,
+
+      notes:
+        value.notes || ''
+
+    };
 
     this.http
       .patch<RequestItem>(
         `${this.apiUrl}/requests/${this.request.id}`,
         updatedData
       )
-      .subscribe({
-        next: (updatedRequest) => {
-          console.log(
-            'REQUEST UPDATED:',
-            updatedRequest
-          );
+      .pipe(
 
-          this.request = updatedRequest;
+        timeout(5000),
 
-          this.saving = false;
+        catchError(error => {
 
-          this.successMessage =
-            'Request updated successfully.';
-
-          setTimeout(() => {
-            this.router.navigate([
-              '/request-details',
-              updatedRequest.id
-            ]);
-          }, 800);
-        },
-
-        error: (error) => {
           console.error(
             'UPDATE ERROR:',
             error
@@ -257,26 +300,64 @@ export class EditRequest implements OnInit {
 
           this.errorMessage =
             'Could not update the request.';
+
+          return of(null);
+
+        })
+
+      )
+      .subscribe(updatedRequest => {
+
+        if (!updatedRequest) {
+          return;
         }
+
+        this.request =
+          updatedRequest;
+
+        this.saving = false;
+
+        this.successMessage =
+          'Request updated successfully.';
+
+        setTimeout(() => {
+
+          this.router.navigate([
+            '/request-details',
+            updatedRequest.id
+          ]);
+
+        }, 800);
+
       });
+
   }
 
   cancelEdit(): void {
+
     if (this.request) {
+
       this.router.navigate([
         '/request-details',
         this.request.id
       ]);
+
     } else {
+
       this.router.navigate([
         '/requests'
       ]);
+
     }
+
   }
 
   goToDashboard(): void {
+
     this.router.navigate([
       '/dashboard'
     ]);
+
   }
+
 }
