@@ -1,0 +1,80 @@
+.profile-page {
+  min-height: 100vh;
+  background: #f5f7f6;
+  color: #111827;
+}
+.navbar-logo {
+  width: 100px;
+  height: 45px;
+  object-fit: contain;
+}
+.text-success{
+    margin-left: -1020px;
+}
+
+.profile-page .navbar {
+  min-height: 58px;
+}
+.profile-avatar {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: #e7f5ea;
+  color: #087f35;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.profile-avatar.large {
+  width: 72px;
+  height: 72px;
+  font-size: 26px;
+}
+
+.breadcrumb {
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+
+.breadcrumb a {
+  color: #087f35;
+  text-decoration: none;
+}
+
+.card {
+  border-radius: 12px;
+}
+
+.form-control {
+  min-height: 48px;
+  border-radius: 8px;
+}
+
+.form-control:focus {
+  border-color: #087f35;
+  box-shadow: 0 0 0 0.2rem rgba(8, 127, 53, 0.12);
+}
+
+.nav-pills .nav-link {
+  color: #555;
+}
+
+.nav-pills .nav-link.active {
+  background: #087f35;
+}
+
+.list-group-item {
+  background: transparent;
+}
+
+.btn-success {
+  background: #087f35;
+  border-color: #087f35;
+}
+
+.btn-success:hover {
+  background: #006b2c;
+  border-color: #006b2c;
+}

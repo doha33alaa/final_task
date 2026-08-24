@@ -1,0 +1,87 @@
+.card {
+  background: transparent;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+.card-body {
+  padding: 0 !important;
+}
+
+.card h2 {
+  font-size: 36px;
+  font-weight: 700;
+  color: #071a38;
+  text-align: left !important;
+  margin-bottom: 10px !important;
+}
+
+.card p.text-muted {
+  font-size: 20px;
+  color: #475569 !important;
+  text-align: left !important;
+  margin-bottom: 40px !important;
+}
+
+.form-label {
+  font-size: 16px;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 10px;
+}
+
+.form-control {
+  height: 58px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  font-size: 16px;
+  padding: 0 18px;
+}
+
+.form-control:focus {
+  border-color: #087f35;
+  box-shadow: 0 0 0 3px rgba(8, 127, 53, 0.12);
+}
+
+.btn-success {
+  height: 58px;
+  border-radius: 10px;
+  background: #087f35;
+  border-color: #087f35;
+  font-size: 18px;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.btn-success:hover {
+  background: #006b2c;
+  border-color: #006b2c;
+}
+
+.btn-success:disabled {
+  background: #62b080;
+  border-color: #62b080;
+}
+
+.text-danger {
+  font-size: 14px;
+}
+
+.register-link {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 16px;
+  color: #111827;
+}
+
+.register-link a {
+  margin-left: 8px;
+  color: #087f35;
+  text-decoration: none;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.register-link a:hover {
+  text-decoration: underline;
+}

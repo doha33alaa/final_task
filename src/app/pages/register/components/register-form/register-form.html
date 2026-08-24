@@ -1,0 +1,174 @@
+<div class="register-page">
+
+  <div class="register-card">
+
+    <div class="register-image">
+      <img src="images/register.png" alt="Smart Waste Management">
+
+     
+    </div>
+
+    <div class="register-content">
+
+      <h1>Create Account</h1>
+
+      <p class="subtitle">
+        Register to get started
+      </p>
+
+      @if (errorMessage) {
+        <div class="alert alert-danger">
+          {{ errorMessage }}
+        </div>
+      }
+
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+        <div class="form-group">
+          <label for="name">Full Name</label>
+
+          <input
+            id="name"
+            type="text"
+            formControlName="name"
+            placeholder="Enter your full name"
+          >
+
+          @if (registerForm.get('name')?.touched && registerForm.get('name')?.invalid) {
+            <div class="error">
+
+              @if (registerForm.get('name')?.errors?.['required']) {
+                <span>Name is required.</span>
+              }
+
+              @if (
+                registerForm.get('name')?.errors?.['pattern'] ||
+                registerForm.get('name')?.errors?.['minlength']
+              ) {
+                <span>Enter a valid name.</span>
+              }
+
+            </div>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            placeholder="Enter your email"
+          >
+
+          @if (registerForm.get('email')?.touched && registerForm.get('email')?.invalid) {
+            <div class="error">
+
+              @if (registerForm.get('email')?.errors?.['required']) {
+                <span>Email is required.</span>
+              }
+
+              @if (registerForm.get('email')?.errors?.['pattern']) {
+                <span>Enter a valid email address.</span>
+              }
+
+            </div>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+
+          <input
+            id="password"
+            type="password"
+            formControlName="password"
+            placeholder="Create a password"
+          >
+
+          @if (registerForm.get('password')?.touched && registerForm.get('password')?.invalid) {
+            <div class="error">
+
+              @if (registerForm.get('password')?.errors?.['required']) {
+                <span>Password is required.</span>
+              }
+
+              @if (registerForm.get('password')?.errors?.['minlength']) {
+                <span>Password must be at least 6 characters.</span>
+              }
+
+              @if (registerForm.get('password')?.errors?.['pattern']) {
+                <span>Password must contain letters and numbers.</span>
+              }
+
+            </div>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+
+          <input
+            id="confirmPassword"
+            type="password"
+            formControlName="confirmPassword"
+            placeholder="Confirm your password"
+          >
+
+          @if (
+            registerForm.get('confirmPassword')?.touched &&
+            registerForm.get('confirmPassword')?.errors?.['passwordMismatch']
+          ) {
+            <div class="error">
+              Passwords do not match.
+            </div>
+          }
+        </div>
+
+        <div class="terms">
+          <input
+            id="terms"
+            type="checkbox"
+            formControlName="terms"
+          >
+
+          <label for="terms">
+            I agree to the
+            <span>Terms & Conditions</span>
+          </label>
+        </div>
+
+        @if (
+          registerForm.get('terms')?.touched &&
+          registerForm.get('terms')?.invalid
+        ) {
+          <div class="error terms-error">
+            You must agree to the Terms & Conditions.
+          </div>
+        }
+
+        <button
+          type="submit"
+          [disabled]="isLoading"
+        >
+          @if (isLoading) {
+            <span class="spinner"></span>
+            Registering...
+          } @else {
+            Register
+          }
+        </button>
+
+      </form>
+
+      <div class="login-link">
+        Already have an account?
+        <a routerLink="/login">Login</a>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,107 @@
+.notifications-page {
+  min-height: 100vh;
+  background: #f5f7f6;
+  color: #111827;
+}
+
+.notifications-page .navbar {
+  min-height: 64px;
+}
+.text-success{
+    margin-left: -1020px;
+}
+.navbar-logo {
+  width: 60px;
+  height: 45px;
+  object-fit: contain;
+}
+
+.notifications-page h1 {
+  color: #082c50;
+}
+
+.notifications-page .card {
+  border-radius: 12px;
+}
+
+.notification-item {
+  padding: 20px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.notification-item:hover {
+  background: #f8faf9;
+}
+
+.notification-item.unread {
+  background: #f1faf4;
+}
+
+.notification-icon {
+  width: 45px;
+  height: 45px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.notification-icon i {
+  font-size: 22px;
+}
+
+.notification-success {
+  background: #e4f6e9;
+  color: #0a8a3d;
+}
+
+.notification-warning {
+  background: #fff2d8;
+  color: #e39a00;
+}
+
+.notification-request {
+  background: #e1efff;
+  color: #2474d1;
+}
+
+.notification-collection {
+  background: #eee7ff;
+  color: #7b4dd8;
+}
+
+.notification-default {
+  background: #e5e7eb;
+  color: #4b5563;
+}
+
+.empty-icon {
+  color: #0b8a3c;
+  font-size: 48px;
+}
+
+@media (max-width: 768px) {
+
+  .notifications-page main {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .notifications-page .navbar {
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+  }
+
+  .notifications-page h1 {
+    font-size: 26px;
+  }
+
+  .notifications-page main > .d-flex {
+    align-items: flex-start !important;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+}

@@ -1,0 +1,288 @@
+<div class="contact-page">
+
+  <nav class="navbar navbar-light bg-white border-bottom px-4 py-3">
+
+    <div class="container-fluid">
+
+      <button
+        class="btn btn-light"
+        (click)="goToDashboard()">
+
+        <i class="bx bx-arrow-back"></i>
+        Dashboard
+
+      </button>
+
+      <div class="d-flex align-items-center gap-2">
+
+        <img
+          src="images/logo.png"
+          alt="Smart Waste"
+          class="logo-image">
+
+        <strong class="text-success">
+          Smart Waste
+        </strong>
+
+      </div>
+
+    </div>
+
+  </nav>
+
+  <main class="container py-5">
+
+    <div class="contact-header text-center mb-5">
+
+      <div class="text-success small mb-2">
+        Dashboard / Contact Us
+      </div>
+
+      <h1 class="fw-bold mb-2">
+        Contact Us
+      </h1>
+
+      <p class="text-muted mb-0">
+        Have a question or need help? We are here to help.
+      </p>
+
+    </div>
+
+    <div class="row g-4 justify-content-center">
+
+      <div class="col-12 col-lg-4">
+
+        <div class="card contact-info-card border-0 shadow-sm h-100">
+
+          <div class="card-body p-4">
+
+            <h4 class="fw-bold mb-4">
+              Get in Touch
+            </h4>
+
+            <div class="contact-item">
+
+              <div class="contact-icon">
+                <i class="bx bx-envelope"></i>
+              </div>
+
+              <div>
+                <small class="text-muted">
+                  Email
+                </small>
+
+                <p class="mb-0">
+                  support@smartwaste.com
+                </p>
+              </div>
+
+            </div>
+
+            <div class="contact-item">
+
+              <div class="contact-icon">
+                <i class="bx bx-phone"></i>
+              </div>
+
+              <div>
+                <small class="text-muted">
+                  Phone
+                </small>
+
+                <p class="mb-0">
+                  +20 100 000 0000
+                </p>
+              </div>
+
+            </div>
+
+            <div class="contact-item">
+
+              <div class="contact-icon">
+                <i class="bx bx-map"></i>
+              </div>
+
+              <div>
+                <small class="text-muted">
+                  Location
+                </small>
+
+                <p class="mb-0">
+                  Cairo, Egypt
+                </p>
+              </div>
+
+            </div>
+
+            <hr class="my-4">
+
+            <h6 class="fw-bold mb-3">
+              Follow Us
+            </h6>
+
+            <div class="social-links">
+
+              <a
+                href="#"
+                class="social-link facebook"
+                aria-label="Facebook">
+
+                <i class="bx bxl-facebook"></i>
+
+              </a>
+
+              <a
+                href="#"
+                class="social-link instagram"
+                aria-label="Instagram">
+
+                <i class="bx bxl-instagram"></i>
+
+              </a>
+
+              <a
+                href="#"
+                class="social-link twitter"
+                aria-label="Twitter">
+
+                <i class="bx bxl-twitter"></i>
+
+              </a>
+
+              <a
+                href="#"
+                class="social-link linkedin"
+                aria-label="LinkedIn">
+
+                <i class="bx bxl-linkedin"></i>
+
+              </a>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="col-12 col-lg-7">
+
+        <div class="card contact-form-card border-0 shadow-sm">
+
+          <div class="card-body p-4 p-md-5">
+
+            <div
+              *ngIf="sent"
+              class="alert alert-success">
+
+              <i class="bx bx-check-circle"></i>
+
+              Your message has been sent successfully!
+
+            </div>
+
+            <h4 class="fw-bold mb-4">
+              Send Us a Message
+            </h4>
+
+            <form
+              (ngSubmit)="sendMessage()"
+              #contactForm="ngForm">
+
+              <div class="row g-3">
+
+                <div class="col-md-6">
+
+                  <label class="form-label">
+                    Name
+                  </label>
+
+                  <input
+                    type="text"
+                    class="form-control"
+                    name="name"
+                    [(ngModel)]="name"
+                    required
+                    placeholder="Enter your name">
+
+                </div>
+
+                <div class="col-md-6">
+
+                  <label class="form-label">
+                    Email
+                  </label>
+
+                  <input
+                    type="email"
+                    class="form-control"
+                    name="email"
+                    [(ngModel)]="email"
+                    required
+                    placeholder="Enter your email">
+
+                </div>
+
+                <div class="col-12">
+
+                  <label class="form-label">
+                    Subject
+                  </label>
+
+                  <input
+                    type="text"
+                    class="form-control"
+                    name="subject"
+                    [(ngModel)]="subject"
+                    required
+                    placeholder="What is your message about?">
+
+                </div>
+
+                <div class="col-12">
+
+                  <label class="form-label">
+                    Message
+                  </label>
+
+                  <textarea
+                    class="form-control"
+                    name="message"
+                    [(ngModel)]="message"
+                    required
+                    rows="6"
+                    placeholder="Write your message here...">
+                  </textarea>
+
+                </div>
+
+                <div class="col-12">
+
+                  <button
+                    type="submit"
+                    class="btn btn-success px-4"
+                    [disabled]="!contactForm.valid">
+
+                    <i class="bx bx-send"></i>
+                    Send Message
+
+                  </button>
+
+                </div>
+
+              </div>
+
+            </form>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+</div>

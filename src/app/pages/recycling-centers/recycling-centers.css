@@ -1,0 +1,104 @@
+.centers-page {
+  min-height: 100vh;
+  background: #f5f7f6;
+}
+
+.logo-image {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.page-header {
+  padding-top: 10px;
+}
+
+.map-card,
+.centers-card {
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.recycling-map {
+  width: 100%;
+  height: 560px;
+  z-index: 1;
+}
+
+.centers-list {
+  max-height: 560px;
+  overflow-y: auto;
+}
+
+.center-item {
+  padding: 18px;
+  border-bottom: 1px solid #edf0ee;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.center-item:hover {
+  background: #f1f8f4;
+}
+
+.center-item:last-child {
+  border-bottom: none;
+}
+
+.center-icon {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: 10px;
+  background: #e8f6ed;
+  color: #198754;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.center-icon i {
+  font-size: 22px;
+}
+
+.center-item h6 {
+  color: #102a43;
+}
+
+.center-item p {
+  margin-bottom: 5px;
+}
+
+.center-item p i {
+  color: #198754;
+  margin-right: 4px;
+}
+
+.waste-types .badge {
+  font-weight: 500;
+  border: 1px solid #d8eee0;
+}
+
+.btn-outline-success {
+  border-radius: 7px;
+}
+
+@media (max-width: 991px) {
+
+  .recycling-map {
+    height: 450px;
+  }
+
+  .centers-list {
+    max-height: none;
+  }
+
+}
+
+@media (max-width: 576px) {
+
+  .recycling-map {
+    height: 350px;
+  }
+
+}

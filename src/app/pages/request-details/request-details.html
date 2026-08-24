@@ -1,0 +1,489 @@
+<div class="request-details-page">
+
+  <nav class="navbar navbar-light bg-white border-bottom px-4 py-3">
+    <div class="container-fluid">
+
+      <button
+        type="button"
+        class="btn btn-light"
+        (click)="goToRequests()">
+
+        <i class="bx bx-arrow-back me-1"></i>
+        My Requests
+
+      </button>
+
+      <div class="d-flex align-items-center gap-2">
+
+        <img
+          src="images/logo.png"
+          alt="Smart Waste"
+          width="45"
+          height="45">
+
+        <strong class="text-success">
+          Smart Waste
+        </strong>
+
+      </div>
+
+    </div>
+  </nav>
+
+  <main class="container py-4">
+
+    <div class="mb-4">
+
+      <div class="text-success small mb-1">
+        Dashboard / My Requests / Details
+      </div>
+
+      <div class="d-flex justify-content-between align-items-center">
+
+        <div>
+
+          <h1 class="fw-bold mb-1">
+            Request Details
+          </h1>
+
+          <p class="text-muted mb-0">
+            View the details of your waste collection request.
+          </p>
+
+        </div>
+
+        <button
+          type="button"
+          class="btn btn-outline-success"
+          (click)="goToRequests()">
+
+          <i class="bx bx-left-arrow-alt me-1"></i>
+          Back to Requests
+
+        </button>
+
+      </div>
+
+    </div>
+
+    <div
+      *ngIf="loading"
+      class="card border-0 shadow-sm">
+
+      <div class="card-body text-center py-5">
+
+        <div
+          class="spinner-border text-success mb-3"
+          role="status">
+
+          <span class="visually-hidden">
+            Loading...
+          </span>
+
+        </div>
+
+        <p class="text-muted mb-0">
+          Loading request details...
+        </p>
+
+      </div>
+
+    </div>
+
+    <div
+      *ngIf="!loading && errorMessage"
+      class="alert alert-danger d-flex align-items-center gap-2"
+      role="alert">
+
+      <i class="bx bx-error-circle fs-5"></i>
+
+      <span>
+        {{ errorMessage }}
+      </span>
+
+    </div>
+
+    <div
+      *ngIf="!loading && !errorMessage && request"
+      class="row g-4">
+
+      <div class="col-lg-8">
+
+        <div class="card border-0 shadow-sm">
+
+          <div class="card-header bg-white py-3">
+
+            <div class="d-flex justify-content-between align-items-center">
+
+              <div>
+
+                <h5 class="mb-1 fw-bold">
+                  Request #{{ request.id }}
+                </h5>
+
+                <small class="text-muted">
+                  Waste Collection Request
+                </small>
+
+              </div>
+
+              <span
+                class="badge px-3 py-2"
+                [ngClass]="getStatusClass(request.status)">
+
+                {{ request.status }}
+
+              </span>
+
+            </div>
+
+          </div>
+
+          <div class="card-body">
+
+            <div class="row g-4">
+
+              <div class="col-md-6">
+
+                <div class="detail-item">
+
+                  <div class="detail-icon">
+                    <i class="bx bx-recycle"></i>
+                  </div>
+
+                  <div>
+
+                    <small class="text-muted d-block">
+                      Waste Type
+                    </small>
+
+                    <strong>
+                      {{ request.wasteType }}
+                    </strong>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+              <div class="col-md-6">
+
+                <div class="detail-item">
+
+                  <div class="detail-icon">
+                    <i class="bx bx-weight"></i>
+                  </div>
+
+                  <div>
+
+                    <small class="text-muted d-block">
+                      Requested Quantity
+                    </small>
+
+                    <strong>
+                      {{ request.quantity }} kg
+                    </strong>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+              <div class="col-md-6">
+
+                <div class="detail-item">
+
+                  <div class="detail-icon">
+                    <i class="bx bx-map"></i>
+                  </div>
+
+                  <div>
+
+                    <small class="text-muted d-block">
+                      Pickup Address
+                    </small>
+
+                    <strong>
+                      {{ request.pickupAddress }}
+                    </strong>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+              <div class="col-md-6">
+
+                <div class="detail-item">
+
+                  <div class="detail-icon">
+                    <i class="bx bx-calendar"></i>
+                  </div>
+
+                  <div>
+
+                    <small class="text-muted d-block">
+                      Preferred Date
+                    </small>
+
+                    <strong>
+                      {{ request.preferredDate | date:'dd MMM yyyy' }}
+                    </strong>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+              <div class="col-md-6">
+
+                <div class="detail-item">
+
+                  <div class="detail-icon">
+                    <i class="bx bx-check-circle"></i>
+                  </div>
+
+                  <div>
+
+                    <small class="text-muted d-block">
+                      Actual Quantity
+                    </small>
+
+                    <strong>
+                      {{ getActualQuantity() }} kg
+                    </strong>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+              <div class="col-md-6">
+
+                <div class="detail-item">
+
+                  <div class="detail-icon">
+                    <i class="bx bx-star"></i>
+                  </div>
+
+                  <div>
+
+                    <small class="text-muted d-block">
+                      Recycling Points
+                    </small>
+
+                    <strong class="text-success">
+                      {{ request.points || 0 }} points
+                    </strong>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+            <div class="d-flex justify-content-end mt-4 mb-4">
+
+              <div
+                class="btn-group"
+                role="group"
+                aria-label="Request actions">
+
+                <button
+                  type="button"
+                  class="btn btn-outline-success"
+                  title="Back to My Requests"
+                  (click)="goToRequests()">
+
+                  <i class="bx bx-arrow-back me-1"></i>
+                  Back
+
+                </button>
+
+                <button
+                  type="button"
+                  class="btn btn-success"
+                  title="Edit this request"
+                  (click)="editRequest()"
+                  [disabled]="request.status.toLowerCase() === 'cancelled'">
+
+                  <i class="bx bx-edit me-1"></i>
+                  Edit
+
+                </button>
+
+                <button
+                  type="button"
+                  class="btn btn-outline-danger"
+                  title="Cancel this request"
+                  (click)="cancelRequest()"
+                  [disabled]="request.status.toLowerCase() === 'cancelled'">
+
+                  <i class="bx bx-x me-1"></i>
+                  Cancel
+
+                </button>
+
+              </div>
+
+            </div>
+
+            <hr class="my-4">
+
+            <div>
+
+              <h6 class="fw-bold mb-3">
+                Notes
+              </h6>
+
+              <div
+                *ngIf="request.notes; else noNotes"
+                class="notes-box">
+
+                <i class="bx bx-message-detail me-2"></i>
+
+                {{ request.notes }}
+
+              </div>
+
+              <ng-template #noNotes>
+
+                <p class="text-muted mb-0">
+                  No additional notes.
+                </p>
+
+              </ng-template>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="col-lg-4">
+
+        <div class="card border-0 shadow-sm mb-4">
+
+          <div class="card-body">
+
+            <h5 class="fw-bold mb-4">
+              Request Summary
+            </h5>
+
+            <div class="summary-row">
+
+              <span class="text-muted">
+                Request ID
+              </span>
+
+              <strong>
+                #{{ request.id }}
+              </strong>
+
+            </div>
+
+            <div class="summary-row">
+
+              <span class="text-muted">
+                Waste Type
+              </span>
+
+              <strong>
+                {{ request.wasteType }}
+              </strong>
+
+            </div>
+
+            <div class="summary-row">
+
+              <span class="text-muted">
+                Quantity
+              </span>
+
+              <strong>
+                {{ getActualQuantity() }} kg
+              </strong>
+
+            </div>
+
+            <div class="summary-row">
+
+              <span class="text-muted">
+                Status
+              </span>
+
+              <span
+                class="badge"
+                [ngClass]="getStatusClass(request.status)">
+
+                {{ request.status }}
+
+              </span>
+
+            </div>
+
+            <div class="summary-row">
+
+              <span class="text-muted">
+                Points
+              </span>
+
+              <strong class="text-success">
+                {{ request.points || 0 }}
+              </strong>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="card border-0 shadow-sm">
+
+          <div class="card-body text-center">
+
+            <div class="summary-icon mb-3">
+
+              <i class="bx bx-recycle"></i>
+
+            </div>
+
+            <h5 class="fw-bold">
+              Thank you!
+            </h5>
+
+            <p class="text-muted mb-3">
+              Your recycling efforts help create a cleaner environment.
+            </p>
+
+            <button
+              type="button"
+              class="btn btn-success w-100"
+              title="View all your requests"
+              (click)="goToRequests()">
+
+              <i class="bx bx-list-ul me-1"></i>
+              View All Requests
+
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+</div>

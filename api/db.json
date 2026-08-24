@@ -1,0 +1,149 @@
+{
+  "users": [
+    {
+      "email": "doha@test.com",
+      "password": "$2a$10$utX2bxPjTk067Z6P5dWIp.e.GGUQPmc6GyaTDA4My6.vatAGahkhC",
+      "name": "Doha Test",
+      "role": "citizen",
+      "points": 0,
+      "id": 1
+    },
+    {
+      "email": "dohaalaa333@gmail.com",
+      "password": "$2a$10$3SbzBeXwDacW1zIWT//DUez6HxTEyJAXDBwWvfOmjtdmFym1Tyi7S",
+      "name": "doha",
+      "role": "citizen",
+      "points": 0,
+      "id": 2
+    },
+    {
+      "email": "doha2@test.com",
+      "password": "$2a$10$qkSkL9GG9lt1tQC7q6dZe.9HMcQm5shnInCTqsqVxxz6rpQ7oybOG",
+      "name": "Doha Test 2",
+      "role": "citizen",
+      "points": 0,
+      "id": 3
+    },
+    {
+      "email": "dohaalaa111@gmail.com",
+      "password": "$2a$10$Vp6bvXVzdCyMuqneAsQPw.Lve/JVs.9dqqWqJvQKlObah/y5BHRlO",
+      "name": "Doha Alaa",
+      "role": "citizen",
+      "points": 0,
+      "id": 4
+    }
+  ],
+  "wasteCategories": [
+    {
+      "id": 1,
+      "name": "Paper",
+      "pointsPerKg": 10,
+      "description": "Paper, newspapers and cardboard"
+    },
+    {
+      "id": 2,
+      "name": "Plastic",
+      "pointsPerKg": 15,
+      "description": "Plastic bottles and containers"
+    },
+    {
+      "id": 3,
+      "name": "Glass",
+      "pointsPerKg": 8,
+      "description": "Glass bottles and containers"
+    },
+    {
+      "id": 4,
+      "name": "Metal",
+      "pointsPerKg": 20,
+      "description": "Metal cans and recyclable metal"
+    },
+    {
+      "id": 5,
+      "name": "Electronics",
+      "pointsPerKg": 25,
+      "description": "Small electronic waste"
+    },
+    {
+      "id": 6,
+      "name": "Other",
+      "pointsPerKg": 5,
+      "description": "Other recyclable materials"
+    }
+  ],
+  "requests": [
+    {
+      "userId": 1,
+      "wasteType": "Plastic",
+      "quantity": 5,
+      "actualQuantity": 0,
+      "pickupAddress": "Cairo",
+      "preferredDate": "2026-08-23",
+      "notes": "Please collect in the morning",
+      "status": "cancelled",
+      "points": 0,
+      "id": 1
+    },
+    {
+      "userId": 2,
+      "wasteType": "Paper",
+      "quantity": 3,
+      "actualQuantity": 0,
+      "pickupAddress": "اسكندريه",
+      "preferredDate": "2026-01-01",
+      "notes": "",
+      "status": "pending",
+      "points": 0,
+      "id": 2
+    },
+    {
+      "userId": 2,
+      "wasteType": "Plastic",
+      "quantity": 33,
+      "actualQuantity": 0,
+      "pickupAddress": "اسكندريه",
+      "preferredDate": "2026-01-02",
+      "notes": "سس",
+      "status": "pending",
+      "points": 0,
+      "id": 3
+    },
+    {
+      "userId": 1,
+      "wasteType": "Glass",
+      "quantity": 13,
+      "actualQuantity": 0,
+      "pickupAddress": "cairo",
+      "preferredDate": "2026-09-28",
+      "notes": "",
+      "status": "pending",
+      "points": 0,
+      "id": 4
+    },
+    {
+      "userId": 1,
+      "wasteType": "Plastic",
+      "quantity": 5,
+      "actualQuantity": 0,
+      "pickupAddress": "Cairo",
+      "preferredDate": "2026-08-23",
+      "notes": "Please collect in the morning",
+      "status": "pending",
+      "points": 0,
+      "id": 5
+    },
+    {
+      "userId": 4,
+      "wasteType": "Electronics",
+      "quantity": 100,
+      "actualQuantity": 0,
+      "pickupAddress": "111",
+      "preferredDate": "2027-02-12",
+      "notes": "",
+      "status": "cancelled",
+      "points": 0,
+      "id": 6
+    }
+  ],
+  "notifications": []
+}

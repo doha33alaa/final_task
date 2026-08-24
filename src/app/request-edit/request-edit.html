@@ -1,0 +1,393 @@
+<div class="edit-request-page">
+
+  <nav class="navbar navbar-light bg-white border-bottom px-4 py-3">
+    <div class="container-fluid">
+
+      <button
+        type="button"
+        class="btn btn-light"
+        (click)="cancelEdit()">
+
+        <i class="bx bx-arrow-back me-1"></i>
+        Request Details
+
+      </button>
+
+      <div class="d-flex align-items-center gap-2">
+
+        <img
+          src="images/logo.png"
+          alt="Smart Waste"
+          width="45"
+          height="45">
+
+        <strong class="text-success">
+          Smart Waste
+        </strong>
+
+      </div>
+
+    </div>
+  </nav>
+
+  <main class="container py-4">
+
+    <div class="mb-4">
+
+      <div class="text-success small mb-1">
+        Dashboard / My Requests / Edit
+      </div>
+
+      <h1 class="fw-bold mb-1">
+        Edit Request
+      </h1>
+
+      <p class="text-muted mb-0">
+        Update your waste collection request details.
+      </p>
+
+    </div>
+
+    <div
+      *ngIf="!request && !errorMessage"
+      class="card border-0 shadow-sm">
+
+      <div class="card-body text-center py-5">
+
+        <div
+          class="spinner-border text-success mb-3"
+          role="status">
+        </div>
+
+        <p class="text-muted mb-0">
+          Loading request...
+        </p>
+
+      </div>
+
+    </div>
+
+    <div
+      *ngIf="errorMessage"
+      class="alert alert-danger d-flex align-items-center justify-content-between"
+      role="alert">
+
+      <div class="d-flex align-items-center gap-2">
+
+        <i class="bx bx-error-circle fs-5"></i>
+
+        <span>
+          {{ errorMessage }}
+        </span>
+
+      </div>
+
+      <button
+        type="button"
+        class="btn btn-sm btn-outline-danger"
+        (click)="loadRequest()">
+
+        Retry
+
+      </button>
+
+    </div>
+
+    <div
+      *ngIf="request && !errorMessage"
+      class="card border-0 shadow-sm">
+
+      <div class="card-header bg-white py-3">
+
+        <div class="d-flex justify-content-between align-items-center">
+
+          <div>
+
+            <h5 class="fw-bold mb-1">
+              Request #{{ request.id }}
+            </h5>
+
+            <small class="text-muted">
+              Update request information
+            </small>
+
+          </div>
+
+          <span
+            class="badge"
+            [ngClass]="{
+              'bg-warning text-dark': request.status === 'pending',
+              'bg-primary': request.status === 'assigned',
+              'bg-info text-dark': request.status === 'on-way',
+              'bg-success': request.status === 'collected' || request.status === 'completed',
+              'bg-danger': request.status === 'cancelled',
+              'bg-secondary': request.status !== 'pending'
+                && request.status !== 'assigned'
+                && request.status !== 'on-way'
+                && request.status !== 'collected'
+                && request.status !== 'completed'
+                && request.status !== 'cancelled'
+            }">
+
+            {{ request.status }}
+
+          </span>
+
+        </div>
+
+      </div>
+
+      <div class="card-body p-4">
+
+        <div
+          *ngIf="successMessage"
+          class="alert alert-success"
+          role="alert">
+
+          <i class="bx bx-check-circle me-2"></i>
+          {{ successMessage }}
+
+        </div>
+
+        <form
+          [formGroup]="editForm"
+          (ngSubmit)="saveChanges()">
+
+          <div class="row g-4">
+
+            <div class="col-md-6">
+
+              <label
+                for="wasteType"
+                class="form-label fw-semibold">
+
+                Waste Type
+
+              </label>
+
+              <select
+                id="wasteType"
+                class="form-select"
+                formControlName="wasteType"
+                [class.is-invalid]="isInvalid('wasteType')">
+
+                <option value="">
+                  Select waste type
+                </option>
+
+                <option value="Plastic">
+                  Plastic
+                </option>
+
+                <option value="Paper">
+                  Paper
+                </option>
+
+                <option value="Glass">
+                  Glass
+                </option>
+
+                <option value="Metal">
+                  Metal
+                </option>
+
+                <option value="Electronics">
+                  Electronics
+                </option>
+
+                <option value="Organic">
+                  Organic
+                </option>
+
+              </select>
+
+              <div
+                *ngIf="isInvalid('wasteType')"
+                class="invalid-feedback">
+
+                Waste type is required.
+
+              </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+              <label
+                for="quantity"
+                class="form-label fw-semibold">
+
+                Quantity
+
+              </label>
+
+              <div class="input-group">
+
+                <input
+                  id="quantity"
+                  type="number"
+                  class="form-control"
+                  formControlName="quantity"
+                  min="1"
+                  [class.is-invalid]="isInvalid('quantity')">
+
+                <span class="input-group-text">
+                  kg
+                </span>
+
+              </div>
+
+              <div
+                *ngIf="isInvalid('quantity')"
+                class="text-danger small mt-1">
+
+                Quantity must be at least 1 kg.
+
+              </div>
+
+            </div>
+
+            <div class="col-12">
+
+              <label
+                for="pickupAddress"
+                class="form-label fw-semibold">
+
+                Pickup Address
+
+              </label>
+
+              <input
+                id="pickupAddress"
+                type="text"
+                class="form-control"
+                formControlName="pickupAddress"
+                placeholder="Enter pickup address"
+                [class.is-invalid]="isInvalid('pickupAddress')">
+
+              <div
+                *ngIf="isInvalid('pickupAddress')"
+                class="invalid-feedback">
+
+                Pickup address is required.
+
+              </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+              <label
+                for="preferredDate"
+                class="form-label fw-semibold">
+
+                Preferred Date
+
+              </label>
+
+              <input
+                id="preferredDate"
+                type="date"
+                class="form-control"
+                formControlName="preferredDate"
+                [class.is-invalid]="isInvalid('preferredDate')">
+
+              <div
+                *ngIf="isInvalid('preferredDate')"
+                class="invalid-feedback">
+
+                Preferred date is required.
+
+              </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+              <label
+                for="status"
+                class="form-label fw-semibold">
+
+                Current Status
+
+              </label>
+
+              <input
+                id="status"
+                type="text"
+                class="form-control"
+                [value]="request.status"
+                disabled>
+
+            </div>
+
+            <div class="col-12">
+
+              <label
+                for="notes"
+                class="form-label fw-semibold">
+
+                Notes
+
+              </label>
+
+              <textarea
+                id="notes"
+                class="form-control"
+                formControlName="notes"
+                rows="4"
+                placeholder="Add any additional notes..."></textarea>
+
+            </div>
+
+          </div>
+
+          <hr class="my-4">
+
+          <div class="d-flex justify-content-between align-items-center">
+
+            <button
+              type="button"
+              class="btn btn-outline-secondary"
+              (click)="cancelEdit()"
+              [disabled]="saving">
+
+              <i class="bx bx-arrow-back me-1"></i>
+              Cancel
+
+            </button>
+
+            <div class="btn-group">
+
+              <button
+                type="submit"
+                class="btn btn-success"
+                [disabled]="saving || editForm.invalid">
+
+                <span
+                  *ngIf="saving"
+                  class="spinner-border spinner-border-sm me-2">
+                </span>
+
+                <i
+                  *ngIf="!saving"
+                  class="bx bx-save me-1">
+                </i>
+
+                {{ saving ? 'Saving...' : 'Save Changes' }}
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </main>
+
+</div>

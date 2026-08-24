@@ -1,0 +1,89 @@
+.edit-request-page {
+  min-height: 100vh;
+  background: #f5f7f6;
+  color: #111827;
+}
+
+.edit-request-page .navbar {
+  min-height: 64px;
+}
+
+.edit-request-page h1 {
+  color: #082c50;
+}
+
+.edit-request-page .card {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.edit-request-page .card-header {
+  border-bottom: 1px solid #eeeeee;
+}
+
+.edit-request-page .form-label {
+  color: #374151;
+}
+
+.edit-request-page .form-control,
+.edit-request-page .form-select,
+.edit-request-page .input-group-text {
+  border-color: #d1d5db;
+  min-height: 45px;
+}
+
+.edit-request-page .form-control:focus,
+.edit-request-page .form-select:focus {
+  border-color: #0b8a3c;
+  box-shadow: 0 0 0 0.2rem rgba(11, 138, 60, 0.15);
+}
+
+.edit-request-page textarea.form-control {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.edit-request-page .btn-success {
+  background-color: #0b8a3c;
+  border-color: #0b8a3c;
+}
+
+.edit-request-page .btn-success:hover {
+  background-color: #076d2e;
+  border-color: #076d2e;
+}
+
+.edit-request-page .btn-success:disabled {
+  background-color: #6fb88b;
+  border-color: #6fb88b;
+}
+
+.edit-request-page .badge {
+  padding: 8px 14px;
+  border-radius: 20px;
+  text-transform: capitalize;
+}
+
+@media (max-width: 768px) {
+  .edit-request-page main {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .edit-request-page .navbar {
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+  }
+
+  .edit-request-page h1 {
+    font-size: 26px;
+  }
+
+  .edit-request-page .card-body {
+    padding: 20px !important;
+  }
+
+  .edit-request-page .d-flex.justify-content-between {
+    gap: 15px;
+  }
+}

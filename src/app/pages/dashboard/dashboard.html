@@ -1,0 +1,938 @@
+<div class="dashboard-page">
+
+  <aside
+    class="sidebar"
+    [class.collapsed]="sidebarCollapsed">
+
+    <div class="sidebar-header">
+
+      <div class="logo-container">
+
+        <img
+          src="images/logo.png"
+          alt="Smart Waste"
+          class="sidebar-logo">
+
+        <span
+          class="logo-text"
+          *ngIf="!sidebarCollapsed">
+          Smart Waste
+        </span>
+
+      </div>
+
+        
+
+    </div>
+
+    <div
+      class="user-info"
+      *ngIf="user">
+
+      <div class="user-avatar">
+        <i class="bx bx-user"></i>
+      </div>
+
+      <div
+        class="user-details"
+        *ngIf="!sidebarCollapsed">
+
+        <strong>
+          {{ user.name }}
+        </strong>
+
+        <small>
+          {{ user.email }}
+        </small>
+
+      </div>
+
+    </div>
+
+    <nav class="sidebar-nav">
+
+      <a
+        routerLink="/dashboard"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="nav-item">
+
+        <i class="bx bx-home"></i>
+
+        <span *ngIf="!sidebarCollapsed">
+          Dashboard
+        </span>
+
+      </a>
+
+      <a
+        routerLink="/requests"
+        routerLinkActive="active"
+        class="nav-item">
+
+        <i class="bx bx-recycle"></i>
+
+        <span *ngIf="!sidebarCollapsed">
+          My Requests
+        </span>
+
+      </a>
+
+      <a
+        routerLink="/create-request"
+        routerLinkActive="active"
+        class="nav-item">
+
+        <i class="bx bx-plus-circle"></i>
+
+        <span *ngIf="!sidebarCollapsed">
+          Create Request
+        </span>
+
+      </a>
+
+      <a
+  class="nav-item"
+  (click)="goToCollector()">
+
+  <i class="bx bxs-truck"></i>
+
+  <span>
+    Collector
+  </span>
+
+</a>
+
+      <a
+        routerLink="/profile"
+        routerLinkActive="active"
+        class="nav-item">
+
+        <i class="bx bx-user"></i>
+
+        <span *ngIf="!sidebarCollapsed">
+          Profile
+        </span>
+
+      </a>
+
+      <a
+        routerLink="/rewards"
+        routerLinkActive="active"
+        class="nav-item">
+
+        <i class="bx bx-gift"></i>
+
+        <span *ngIf="!sidebarCollapsed">
+          Rewards
+        </span>
+
+      </a>
+
+      <a
+        routerLink="/my-points"
+        routerLinkActive="active"
+        class="nav-item">
+
+        <i class="bx bx-coin-stack"></i>
+
+        <span *ngIf="!sidebarCollapsed">
+          My Points
+        </span>
+
+      </a>
+
+      <a
+        routerLink="/notifications"
+        routerLinkActive="active"
+        class="nav-item">
+
+        <i class="bx bx-bell"></i>
+
+        <span *ngIf="!sidebarCollapsed">
+          Notifications
+        </span>
+
+      </a>
+
+      <a
+        routerLink="/recycling-centers"
+        routerLinkActive="active"
+        class="nav-item">
+
+        <i class="bx bx-map"></i>
+
+        <span *ngIf="!sidebarCollapsed">
+          Recycling Centers
+        </span>
+
+      </a>
+
+      <a
+        routerLink="/faq"
+        routerLinkActive="active"
+        class="nav-item">
+
+        <i class="bx bx-help-circle"></i>
+
+        <span *ngIf="!sidebarCollapsed">
+          FAQ
+        </span>
+
+      </a>
+
+      <a
+        routerLink="/contact-us"
+        routerLinkActive="active"
+        class="nav-item">
+
+        <i class="bx bx-envelope"></i>
+
+        <span *ngIf="!sidebarCollapsed">
+          Contact Us
+        </span>
+
+      </a>
+
+    </nav>
+
+    <div class="sidebar-footer">
+
+      <button
+        class="nav-item logout-btn"
+        (click)="logout()">
+
+        <i class="bx bx-log-out"></i>
+
+        <span *ngIf="!sidebarCollapsed">
+          Logout
+        </span>
+
+      </button>
+
+    </div>
+
+  </aside>
+
+  <div
+    class="main-content"
+    [class.expanded]="sidebarCollapsed">
+
+    <header class="top-navbar">
+
+      <div class="navbar-left">
+
+        <button
+          class="mobile-menu-btn"
+          (click)="toggleSidebar()">
+
+          <i class="bx bx-menu"></i>
+
+        </button>
+
+        <div>
+
+          <h4 class="mb-0">
+            Dashboard
+          </h4>
+
+          <small class="text-muted">
+            Welcome back{{ user ? ', ' + user.name : '' }}
+          </small>
+
+        </div>
+
+      </div>
+
+      <div class="navbar-right">
+
+        <button
+          class="notification-btn"
+          (click)="goToNotifications()">
+
+          <i class="bx bx-bell"></i>
+
+        </button>
+
+        <button
+          class="profile-btn"
+          (click)="goToProfile()">
+
+          <i class="bx bx-user-circle"></i>
+
+        </button>
+
+      </div>
+
+    </header>
+
+    <main class="dashboard-content">
+
+      <div
+        *ngIf="loading"
+        class="card border-0 shadow-sm loading-card">
+
+        <div class="card-body text-center py-5">
+
+          <div
+            class="spinner-border text-success mb-3"
+            role="status">
+          </div>
+
+          <p class="text-muted mb-0">
+            Loading dashboard...
+          </p>
+
+        </div>
+
+      </div>
+
+      <div
+        *ngIf="errorMessage"
+        class="alert alert-danger">
+
+        {{ errorMessage }}
+
+      </div>
+
+      <div
+        *ngIf="!loading && !errorMessage">
+
+        <div class="welcome-section mb-4">
+
+          <div>
+
+            <div class="text-success small mb-1">
+              Dashboard
+            </div>
+
+            <h1 class="fw-bold mb-1">
+              Welcome back{{ user ? ', ' + user.name : '' }}!
+            </h1>
+
+            <p class="text-muted mb-0">
+              Track your recycling activity and make a difference.
+            </p>
+
+          </div>
+
+          <button
+            class="btn btn-success"
+            (click)="goToCreateRequest()">
+
+            <i class="bx bx-plus"></i>
+            New Request
+
+          </button>
+
+        </div>
+
+        <div class="row g-4 mb-4">
+
+          <div class="col-12 col-md-6 col-xl-3">
+
+            <div class="card stat-card border-0 shadow-sm h-100">
+
+              <div class="card-body">
+
+                <div class="d-flex justify-content-between align-items-start">
+
+                  <div>
+
+                    <p class="text-muted mb-2">
+                      Total Requests
+                    </p>
+
+                    <h2 class="fw-bold mb-0">
+                      {{ totalRequests }}
+                    </h2>
+
+                  </div>
+
+                  <div class="stat-icon green">
+                    <i class="bx bx-recycle"></i>
+                  </div>
+
+                </div>
+
+                <small class="text-muted">
+                  Recycling requests
+                </small>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="col-12 col-md-6 col-xl-3">
+
+            <div class="card stat-card border-0 shadow-sm h-100">
+
+              <div class="card-body">
+
+                <div class="d-flex justify-content-between align-items-start">
+
+                  <div>
+
+                    <p class="text-muted mb-2">
+                      Pending Requests
+                    </p>
+
+                    <h2 class="fw-bold mb-0">
+                      {{ pendingRequests }}
+                    </h2>
+
+                  </div>
+
+                  <div class="stat-icon orange">
+                    <i class="bx bx-time-five"></i>
+                  </div>
+
+                </div>
+
+                <small class="text-muted">
+                  Waiting for collection
+                </small>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="col-12 col-md-6 col-xl-3">
+
+            <div class="card stat-card border-0 shadow-sm h-100">
+
+              <div class="card-body">
+
+                <div class="d-flex justify-content-between align-items-start">
+
+                  <div>
+
+                    <p class="text-muted mb-2">
+                      Collected Waste
+                    </p>
+
+                    <h2 class="fw-bold mb-0">
+                      {{ collectedWaste }} kg
+                    </h2>
+
+                  </div>
+
+                  <div class="stat-icon blue">
+                    <i class="bx bx-bar-chart-alt-2"></i>
+                  </div>
+
+                </div>
+
+                <small class="text-muted">
+                  Total recycled quantity
+                </small>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="col-12 col-md-6 col-xl-3">
+
+            <div class="card stat-card border-0 shadow-sm h-100">
+
+              <div class="card-body">
+
+                <div class="d-flex justify-content-between align-items-start">
+
+                  <div>
+
+                    <p class="text-muted mb-2">
+                      Recycling Points
+                    </p>
+
+                    <h2 class="fw-bold text-success mb-0">
+                      {{ recyclingPoints }}
+                    </h2>
+
+                  </div>
+
+                  <div class="stat-icon purple">
+                    <i class="bx bx-coin-stack"></i>
+                  </div>
+
+                </div>
+
+                <small class="text-muted">
+                  Available points
+                </small>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="row g-4 mb-4">
+
+          <div class="col-12 col-lg-8">
+
+            <div class="card border-0 shadow-sm h-100">
+
+              <div class="card-body p-4">
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+
+                  <div>
+
+                    <h5 class="fw-bold mb-1">
+                      Recycling Goal
+                    </h5>
+
+                    <p class="text-muted small mb-0">
+                      Keep recycling to reach your monthly goal.
+                    </p>
+
+                  </div>
+
+                  <span class="badge bg-success">
+                    {{ getProgress() }}%
+                  </span>
+
+                </div>
+
+                <div
+                  class="progress mb-3"
+                  style="height: 12px;">
+
+                  <div
+                    class="progress-bar bg-success"
+                    role="progressbar"
+                    [style.width.%]="getProgress()">
+                  </div>
+
+                </div>
+
+                <div class="d-flex justify-content-between">
+
+                  <small class="text-muted">
+                    {{ collectedWaste }} kg recycled
+                  </small>
+
+                  <small class="text-muted">
+                    Goal: 200 kg
+                  </small>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="col-12 col-lg-4">
+
+            <div class="card border-0 shadow-sm h-100">
+
+              <div class="card-body p-4">
+
+                <h5 class="fw-bold mb-3">
+                  Quick Actions
+                </h5>
+
+                <div class="d-grid gap-2">
+
+                  <button
+                    class="btn btn-success"
+                    (click)="goToCreateRequest()">
+
+                    <i class="bx bx-plus-circle"></i>
+                    Create Request
+
+                  </button>
+
+                  <button
+                    class="btn btn-outline-success"
+                    (click)="goToRequests()">
+
+                    <i class="bx bx-list-ul"></i>
+                    My Requests
+
+                  </button>
+
+                  <button
+                    class="btn btn-outline-success"
+                    (click)="goToRewards()">
+
+                    <i class="bx bx-gift"></i>
+                    View Rewards
+
+                  </button>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="row g-4 mb-4">
+
+          <div class="col-12 col-lg-6">
+
+            <div class="card border-0 shadow-sm h-100">
+
+              <div class="card-header bg-white border-0 py-3">
+
+                <h5 class="fw-bold mb-0">
+                  Waste Breakdown
+                </h5>
+
+              </div>
+
+              <div class="card-body">
+
+                <div class="waste-item">
+
+                  <div class="d-flex justify-content-between mb-2">
+
+                    <span>
+                      <i class="bx bx-file text-primary"></i>
+                      Paper
+                    </span>
+
+                    <strong>
+                      {{ paper }} kg
+                    </strong>
+
+                  </div>
+
+                  <div class="progress">
+                    <div
+                      class="progress-bar bg-primary"
+                      [style.width.%]="collectedWaste ? (paper / collectedWaste) * 100 : 0">
+                    </div>
+                  </div>
+
+                </div>
+
+                <div class="waste-item mt-3">
+
+                  <div class="d-flex justify-content-between mb-2">
+
+                    <span>
+                      <i class="bx bx-package text-success"></i>
+                      Plastic
+                    </span>
+
+                    <strong>
+                      {{ plastic }} kg
+                    </strong>
+
+                  </div>
+
+                  <div class="progress">
+                    <div
+                      class="progress-bar bg-success"
+                      [style.width.%]="collectedWaste ? (plastic / collectedWaste) * 100 : 0">
+                    </div>
+                  </div>
+
+                </div>
+
+                <div class="waste-item mt-3">
+
+                  <div class="d-flex justify-content-between mb-2">
+
+                    <span>
+                      <i class="bx bx-wine text-danger"></i>
+                      Glass
+                    </span>
+
+                    <strong>
+                      {{ glass }} kg
+                    </strong>
+
+                  </div>
+
+                  <div class="progress">
+                    <div
+                      class="progress-bar bg-danger"
+                      [style.width.%]="collectedWaste ? (glass / collectedWaste) * 100 : 0">
+                    </div>
+                  </div>
+
+                </div>
+
+                <div class="waste-item mt-3">
+
+                  <div class="d-flex justify-content-between mb-2">
+
+                    <span>
+                      <i class="bx bx-cube text-warning"></i>
+                      Metal
+                    </span>
+
+                    <strong>
+                      {{ metal }} kg
+                    </strong>
+
+                  </div>
+
+                  <div class="progress">
+                    <div
+                      class="progress-bar bg-warning"
+                      [style.width.%]="collectedWaste ? (metal / collectedWaste) * 100 : 0">
+                    </div>
+                  </div>
+
+                </div>
+
+                <div class="waste-item mt-3">
+
+                  <div class="d-flex justify-content-between mb-2">
+
+                    <span>
+                      <i class="bx bx-chip text-info"></i>
+                      Electronics
+                    </span>
+
+                    <strong>
+                      {{ electronics }} kg
+                    </strong>
+
+                  </div>
+
+                  <div class="progress">
+                    <div
+                      class="progress-bar bg-info"
+                      [style.width.%]="collectedWaste ? (electronics / collectedWaste) * 100 : 0">
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="col-12 col-lg-6">
+
+            <div class="card border-0 shadow-sm h-100">
+
+              <div class="card-header bg-white border-0 py-3">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                  <h5 class="fw-bold mb-0">
+                    Recent Requests
+                  </h5>
+
+                  <button
+                    class="btn btn-sm btn-outline-success"
+                    (click)="goToRequests()">
+
+                    View All
+
+                  </button>
+
+                </div>
+
+              </div>
+
+              <div class="card-body p-0">
+
+                <div
+                  *ngIf="requests.length === 0"
+                  class="text-center py-5">
+
+                  <i class="bx bx-recycle fs-1 text-muted"></i>
+
+                  <p class="text-muted mt-2 mb-0">
+                    No requests yet.
+                  </p>
+
+                  <button
+                    class="btn btn-success btn-sm mt-3"
+                    (click)="goToCreateRequest()">
+
+                    Create your first request
+
+                  </button>
+
+                </div>
+
+                <div
+                  *ngIf="requests.length > 0"
+                  class="table-responsive">
+
+                  <table class="table align-middle mb-0">
+
+                    <thead class="table-light">
+
+                      <tr>
+
+                        <th>
+                          Waste Type
+                        </th>
+
+                        <th>
+                          Quantity
+                        </th>
+
+                        <th>
+                          Status
+                        </th>
+
+                      </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                      <tr
+                        *ngFor="let request of requests | slice:0:5">
+
+                        <td>
+
+                          <strong>
+                            {{ request.wasteType }}
+                          </strong>
+
+                        </td>
+
+                        <td>
+                          {{ request.actualQuantity || request.quantity }} kg
+                        </td>
+
+                        <td>
+
+                          <span
+                            class="badge"
+                            [ngClass]="getStatusClass(request.status)">
+
+                            {{ request.status }}
+
+                          </span>
+
+                        </td>
+
+                      </tr>
+
+                    </tbody>
+
+                  </table>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="row g-4">
+
+          <div class="col-12 col-md-4">
+
+            <div
+              class="card border-0 shadow-sm action-card h-100"
+              (click)="goToMyPoints()">
+
+              <div class="card-body text-center p-4">
+
+                <div class="action-icon">
+
+                  <i class="bx bx-coin-stack"></i>
+
+                </div>
+
+                <h5 class="fw-bold mt-3">
+                  My Points
+                </h5>
+
+                <p class="text-muted small mb-0">
+                  Track your earned and available points.
+                </p>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="col-12 col-md-4">
+
+            <div
+              class="card border-0 shadow-sm action-card h-100"
+              (click)="goToNotifications()">
+
+              <div class="card-body text-center p-4">
+
+                <div class="action-icon">
+
+                  <i class="bx bx-bell"></i>
+
+                </div>
+
+                <h5 class="fw-bold mt-3">
+                  Notifications
+                </h5>
+
+                <p class="text-muted small mb-0">
+                  Check your latest notifications.
+                </p>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="col-12 col-md-4">
+
+            <div
+              class="card border-0 shadow-sm action-card h-100"
+              (click)="goToProfile()">
+
+              <div class="card-body text-center p-4">
+
+                <div class="action-icon">
+
+                  <i class="bx bx-user"></i>
+
+                </div>
+
+                <h5 class="fw-bold mt-3">
+                  My Profile
+                </h5>
+
+                <p class="text-muted small mb-0">
+                  View and manage your profile.
+                </p>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+</div>

@@ -1,0 +1,95 @@
+.points-page {
+  min-height: 100vh;
+  background: #f5f7f6;
+  color: #111827;
+}
+
+.logo-image {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.points-stat-card {
+  border-radius: 12px;
+}
+
+.stat-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stat-icon i {
+  font-size: 25px;
+}
+
+.stat-icon.green {
+  background: #e4f6e9;
+  color: #198754;
+}
+
+.stat-icon.blue {
+  background: #e8f1ff;
+  color: #0d6efd;
+}
+
+.stat-icon.orange {
+  background: #fff1df;
+  color: #fd7e14;
+}
+
+.stat-icon.purple {
+  background: #f0e8ff;
+  color: #6f42c1;
+}
+
+.points-page .card {
+  border-radius: 12px;
+}
+
+.points-page .progress {
+  background-color: #e9ecef;
+  border-radius: 10px;
+}
+
+.points-page .progress-bar {
+  border-radius: 10px;
+}
+
+.points-page .table {
+  margin-bottom: 0;
+}
+
+.points-page .table th {
+  font-size: 13px;
+  font-weight: 600;
+  color: #495057;
+}
+
+.points-page .table td {
+  font-size: 14px;
+}
+
+.empty-icon {
+  font-size: 55px;
+  color: #198754;
+}
+
+.points-page .badge {
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .points-page .container {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .points-stat-card {
+    min-height: 120px;
+  }
+}

@@ -1,0 +1,270 @@
+<div class="request-page">
+
+  <div class="request-container">
+
+    <div class="page-header">
+
+      <button
+        type="button"
+        class="back-btn"
+        (click)="goBack()">
+        ← Back
+      </button>
+
+      <h1>Create Waste Request</h1>
+
+      <p>
+        Schedule a pickup for your recyclable waste.
+      </p>
+
+    </div>
+
+
+    <div
+      *ngIf="successMessage"
+      class="alert alert-success">
+      {{ successMessage }}
+    </div>
+
+
+    <div
+      *ngIf="errorMessage"
+      class="alert alert-danger">
+      {{ errorMessage }}
+    </div>
+
+
+    <div class="request-card">
+
+      <form
+        [formGroup]="requestForm"
+        (ngSubmit)="onSubmit()">
+
+
+        <!-- Waste Type -->
+
+        <div class="form-group">
+
+          <label for="wasteType">
+            Waste Type
+          </label>
+
+          <select
+            id="wasteType"
+            class="form-control"
+            formControlName="wasteType">
+
+            <option value="">
+              Select waste type
+            </option>
+
+            <option value="Paper">
+              Paper
+            </option>
+
+            <option value="Plastic">
+              Plastic
+            </option>
+
+            <option value="Glass">
+              Glass
+            </option>
+
+            <option value="Metal">
+              Metal
+            </option>
+
+            <option value="Electronics">
+              Electronics
+            </option>
+
+            <option value="Other">
+              Other
+            </option>
+
+          </select>
+
+          <div
+            class="error"
+            *ngIf="
+              requestForm.get('wasteType')?.touched &&
+              requestForm.get('wasteType')?.invalid
+            ">
+            Please select a waste type.
+          </div>
+
+        </div>
+
+
+        <!-- Quantity -->
+
+        <div class="form-group">
+
+          <label for="quantity">
+            Quantity (kg)
+          </label>
+
+          <input
+            id="quantity"
+            type="number"
+            class="form-control"
+            formControlName="quantity"
+            min="1"
+            step="0.1"
+            placeholder="Enter quantity in kg">
+
+          <div
+            class="error"
+            *ngIf="
+              requestForm.get('quantity')?.touched &&
+              requestForm.get('quantity')?.invalid
+            ">
+
+            <span
+              *ngIf="
+                requestForm.get('quantity')?.errors?.['required']
+              ">
+              Quantity is required.
+            </span>
+
+            <span
+              *ngIf="
+                requestForm.get('quantity')?.errors?.['min']
+              ">
+              Quantity must be at least 1 kg.
+            </span>
+
+            <span
+              *ngIf="
+                requestForm.get('quantity')?.errors?.['pattern']
+              ">
+              Enter a valid number.
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <!-- Address -->
+
+        <div class="form-group">
+
+          <label for="pickupAddress">
+            Pickup Address
+          </label>
+
+          <input
+            id="pickupAddress"
+            type="text"
+            class="form-control"
+            formControlName="pickupAddress"
+            placeholder="Enter pickup address">
+
+          <div
+            class="error"
+            *ngIf="
+              requestForm.get('pickupAddress')?.touched &&
+              requestForm.get('pickupAddress')?.invalid
+            ">
+
+            <span
+              *ngIf="
+                requestForm.get('pickupAddress')?.errors?.['required']
+              ">
+              Pickup address is required.
+            </span>
+
+            <span
+              *ngIf="
+                requestForm.get('pickupAddress')?.errors?.['minlength']
+              ">
+              Address must be at least 3 characters.
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <!-- Date -->
+
+        <div class="form-group">
+
+          <label for="preferredDate">
+            Preferred Pickup Date
+          </label>
+
+          <input
+            id="preferredDate"
+            type="date"
+            class="form-control"
+            formControlName="preferredDate">
+
+          <div
+            class="error"
+            *ngIf="
+              requestForm.get('preferredDate')?.touched &&
+              requestForm.get('preferredDate')?.invalid
+            ">
+            Please select a pickup date.
+          </div>
+
+        </div>
+
+
+        <!-- Notes -->
+
+        <div class="form-group">
+
+          <label for="notes">
+            Notes
+          </label>
+
+          <textarea
+            id="notes"
+            class="form-control textarea"
+            formControlName="notes"
+            rows="4"
+            maxlength="300"
+            placeholder="Add any additional notes...">
+          </textarea>
+
+        </div>
+
+
+        <!-- Buttons -->
+
+        <div class="form-actions">
+
+          <button
+            type="button"
+            class="btn-cancel"
+            (click)="goBack()">
+            Cancel
+          </button>
+
+          <button
+            type="submit"
+            class="btn-submit"
+            [disabled]="isLoading">
+
+            <span *ngIf="isLoading">
+              Creating...
+            </span>
+
+            <span *ngIf="!isLoading">
+              Submit Request
+            </span>
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</div>

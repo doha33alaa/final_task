@@ -1,0 +1,225 @@
+<div class="rewards-page">
+
+  <nav class="navbar navbar-light bg-white border-bottom px-4 py-3">
+
+    <div class="container-fluid">
+
+      <button
+        class="btn btn-light"
+        (click)="goToDashboard()">
+
+        <i class="bx bx-arrow-back"></i>
+        Dashboard
+
+      </button>
+
+      <div class="d-flex align-items-center gap-2">
+
+        <img
+          src="images/logo.png"
+          alt="Smart Waste"
+          class="logo-image">
+
+        <strong class="text-success">
+          Smart Waste
+        </strong>
+
+      </div>
+
+    </div>
+
+  </nav>
+
+  <main class="container py-4">
+
+    <div class="mb-4">
+
+      <div class="text-success small mb-1">
+        Dashboard / Rewards
+      </div>
+
+      <h1 class="fw-bold mb-1">
+        Rewards
+      </h1>
+
+      <p class="text-muted mb-0">
+        Recycle more and turn your points into exciting rewards.
+      </p>
+
+    </div>
+
+    <div
+      *ngIf="loading"
+      class="card border-0 shadow-sm">
+
+      <div class="card-body text-center py-5">
+
+        <div
+          class="spinner-border text-success mb-3">
+        </div>
+
+        <p class="text-muted mb-0">
+          Loading rewards...
+        </p>
+
+      </div>
+
+    </div>
+
+    <div
+      *ngIf="errorMessage"
+      class="alert alert-danger">
+
+      {{ errorMessage }}
+
+    </div>
+
+    <div *ngIf="!loading && !errorMessage">
+
+      <div class="card border-0 shadow-sm points-card mb-4">
+
+        <div class="card-body p-4">
+
+          <div class="row align-items-center">
+
+            <div class="col-md-8">
+
+              <div class="d-flex align-items-center gap-3">
+
+                <div class="points-icon">
+
+                  <i class="bx bx-coin-stack"></i>
+
+                </div>
+
+                <div>
+
+                  <p class="text-muted mb-1">
+                    Your Available Points
+                  </p>
+
+                  <h2 class="fw-bold text-success mb-1">
+                    {{ user.points }}
+                  </h2>
+
+                  <small class="text-muted">
+                    Use your points to redeem rewards.
+                  </small>
+
+                </div>
+
+              </div>
+
+            </div>
+
+            <div class="col-md-4 text-md-end mt-3 mt-md-0">
+
+              <button
+                class="btn btn-outline-success"
+                (click)="goToMyPoints()">
+
+                <i class="bx bx-coin-stack"></i>
+                My Points
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div
+        *ngIf="redeemMessage"
+        class="alert"
+        [ngClass]="redeemSuccess ? 'alert-success' : 'alert-warning'">
+
+        <i
+          class="bx"
+          [ngClass]="redeemSuccess ? 'bx-check-circle' : 'bx-info-circle'">
+        </i>
+
+        {{ redeemMessage }}
+
+      </div>
+
+      <div class="row g-4">
+
+        <div
+          class="col-12 col-sm-6 col-lg-3"
+          *ngFor="let reward of rewards">
+
+          <div
+            class="card reward-card border-0 shadow-sm h-100">
+
+            <div class="reward-image-wrapper">
+
+              <img
+                [src]="reward.image"
+                [alt]="reward.title"
+                class="reward-image">
+
+            </div>
+
+            <div class="card-body d-flex flex-column">
+
+              <h5 class="fw-bold mb-2">
+                {{ reward.title }}
+              </h5>
+
+              <p class="text-muted small flex-grow-1">
+                {{ reward.description }}
+              </p>
+
+              <div
+                class="d-flex justify-content-between align-items-center mb-3">
+
+                <span class="badge bg-success reward-points">
+                  {{ reward.points }} Points
+                </span>
+
+                <span
+                  *ngIf="canRedeem(reward)"
+                  class="available-text">
+
+                  Available
+
+                </span>
+
+                <span
+                  *ngIf="!canRedeem(reward)"
+                  class="locked-text">
+
+                  <i class="bx bx-lock-alt"></i>
+                  {{ getMissingPoints(reward) }} more
+
+                </span>
+
+              </div>
+
+              <button
+                class="btn btn-success w-100"
+                [disabled]="!canRedeem(reward)"
+                (click)="redeemReward(reward)">
+
+                <i class="bx bx-gift"></i>
+
+                {{ canRedeem(reward) ? 'Redeem Reward' : 'Locked' }}
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+</div>

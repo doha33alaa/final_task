@@ -1,0 +1,170 @@
+<div class="centers-page">
+
+  <nav class="navbar navbar-light bg-white border-bottom px-4 py-3">
+
+    <div class="container-fluid">
+
+      <button
+        class="btn btn-light"
+        (click)="goToDashboard()">
+
+        <i class="bx bx-arrow-back"></i>
+        Dashboard
+
+      </button>
+
+      <div class="d-flex align-items-center gap-2">
+
+        <img
+          src="images/logo.png"
+          alt="Smart Waste"
+          class="logo-image">
+
+        <strong class="text-success">
+          Smart Waste
+        </strong>
+
+      </div>
+
+    </div>
+
+  </nav>
+
+  <main class="container py-4">
+
+    <div class="page-header mb-4">
+
+      <div class="text-success small mb-1">
+        Dashboard / Recycling Centers
+      </div>
+
+      <h1 class="fw-bold mb-1">
+        Recycling Centers
+      </h1>
+
+      <p class="text-muted mb-0">
+        Find nearby recycling centers and drop-off locations.
+      </p>
+
+    </div>
+
+    <div class="row g-4">
+
+      <div class="col-12 col-lg-8">
+
+        <div class="card border-0 shadow-sm map-card">
+
+          <div class="card-header bg-white py-3">
+
+            <div class="d-flex align-items-center gap-2">
+
+              <i class="bx bx-map text-success fs-4"></i>
+
+              <h5 class="fw-bold mb-0">
+                Recycling Centers Map
+              </h5>
+
+            </div>
+
+          </div>
+
+          <div
+            id="recycling-map"
+            class="recycling-map">
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="col-12 col-lg-4">
+
+        <div class="card border-0 shadow-sm centers-card">
+
+          <div class="card-header bg-white py-3">
+
+            <div class="d-flex justify-content-between align-items-center">
+
+              <h5 class="fw-bold mb-0">
+                Nearby Centers
+              </h5>
+
+              <span class="badge bg-success">
+                {{ centers.length }}
+              </span>
+
+            </div>
+
+          </div>
+
+          <div class="centers-list">
+
+            <div
+              class="center-item"
+              *ngFor="let center of centers"
+              (click)="selectCenter(center)">
+
+              <div class="d-flex gap-3">
+
+                <div class="center-icon">
+                  <i class="bx bx-recycle"></i>
+                </div>
+
+                <div class="flex-grow-1">
+
+                  <h6 class="fw-bold mb-1">
+                    {{ center.name }}
+                  </h6>
+
+                  <p class="text-muted small mb-2">
+
+                    <i class="bx bx-map"></i>
+                    {{ center.address }}
+
+                  </p>
+
+                  <p class="text-muted small mb-2">
+
+                    <i class="bx bx-time"></i>
+                    {{ center.hours }}
+
+                  </p>
+
+                  <div class="waste-types">
+
+                    <span
+                      class="badge bg-light text-success me-1 mb-1"
+                      *ngFor="let type of center.wasteTypes">
+
+                      {{ type }}
+
+                    </span>
+
+                  </div>
+
+                  <button
+                    class="btn btn-outline-success btn-sm mt-2"
+                    (click)="getDirections(center); $event.stopPropagation()">
+
+                    <i class="bx bx-navigation"></i>
+                    Get Directions
+
+                  </button>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+</div>

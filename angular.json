@@ -24,9 +24,14 @@
                 "input": "public"
               }
             ],
-            "styles": [
-              "src/styles.css"
+            "styles": [ "src/bootstrap/css/bootstrap.min.css",
+              "src/styles.css",
+              "node_modules/leaflet/dist/leaflet.css"
             ]
+            ,
+  "scripts": [
+    "src/bootstrap/js/bootstrap.bundle.min.js"
+  ]
           },
           "configurations": {
             "production": {
