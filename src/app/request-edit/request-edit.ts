@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import {
   FormBuilder,
   FormGroup,
@@ -8,7 +8,7 @@ import {
 } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { ActivatedRoute, Router } from '@angular/router';
-import { catchError, of, timeout } from 'rxjs';
+import { catchError, finalize, of, timeout } from 'rxjs';
 
 interface RequestItem {
   id: number;
@@ -41,6 +41,7 @@ export class EditRequest implements OnInit {
 
   editForm: FormGroup;
 
+  loading = false;
   saving = false;
 
   errorMessage = '';
@@ -50,7 +51,8 @@ export class EditRequest implements OnInit {
     private fb: FormBuilder,
     private http: HttpClient,
     private route: ActivatedRoute,
-    private router: Router
+    private router: Router,
+    private cdr: ChangeDetectorRef
   ) {
 
     this.editForm = this.fb.group({
@@ -81,15 +83,16 @@ export class EditRequest implements OnInit {
         Validators.required
       ],
 
-      notes: ['']
+      notes: [
+        ''
+      ]
 
     });
-
   }
 
   ngOnInit(): void {
 
-    console.log('NEW EDIT REQUEST VERSION');
+    console.log('EDIT PAGE STARTED');
 
     this.loadRequest();
 
@@ -97,28 +100,44 @@ export class EditRequest implements OnInit {
 
   loadRequest(): void {
 
+    console.log('START LOADING REQUEST');
+
+    /*
+      مهم جدًا:
+      كل مرة نعمل load من البداية
+    */
+
+    this.loading = true;
     this.request = null;
     this.errorMessage = '';
     this.successMessage = '';
 
-    const id =
-      this.route.snapshot.paramMap.get('id');
+    const id = this.route.snapshot.paramMap.get('id');
 
     console.log('REQUEST ID:', id);
 
     if (!id) {
 
+      this.loading = false;
+
       this.errorMessage =
         'Request ID not found.';
 
-      return;
+      this.cdr.detectChanges();
 
+      return;
     }
 
+    const url =
+      `${this.apiUrl}/requests/${id}`;
+
+    console.log(
+      'GET REQUEST:',
+      url
+    );
+
     this.http
-      .get<RequestItem>(
-        `${this.apiUrl}/requests/${id}`
-      )
+      .get<RequestItem>(url)
       .pipe(
 
         timeout(5000),
@@ -126,7 +145,7 @@ export class EditRequest implements OnInit {
         catchError(error => {
 
           console.error(
-            'LOAD REQUEST ERROR:',
+            'GET REQUEST ERROR:',
             error
           );
 
@@ -135,12 +154,37 @@ export class EditRequest implements OnInit {
 
           return of(null);
 
+        }),
+
+        finalize(() => {
+
+          /*
+            أهم سطرين في الحل
+          */
+
+          this.loading = false;
+
+          console.log(
+            'REQUEST LOADING FINISHED'
+          );
+
+          /*
+            إجبار Angular على تحديث الشاشة
+          */
+
+          this.cdr.detectChanges();
+
         })
 
       )
       .subscribe(data => {
 
         if (!data) {
+
+          this.request = null;
+
+          this.cdr.detectChanges();
+
           return;
         }
 
@@ -149,7 +193,15 @@ export class EditRequest implements OnInit {
           data
         );
 
+        /*
+          نحفظ الـ request
+        */
+
         this.request = data;
+
+        /*
+          نملأ الفورم
+        */
 
         this.editForm.patchValue({
 
@@ -172,15 +224,31 @@ export class EditRequest implements OnInit {
 
         });
 
+        console.log(
+          'FORM FILLED SUCCESSFULLY'
+        );
+
+        /*
+          تحديث الشاشة فورًا
+        */
+
+        this.cdr.detectChanges();
+
       });
 
   }
 
-  formatDateForInput(date: string): string {
+  formatDateForInput(
+    date: string
+  ): string {
 
     if (!date) {
       return '';
     }
+
+    /*
+      لو التاريخ بالفعل بالشكل المطلوب
+    */
 
     if (
       /^\d{4}-\d{2}-\d{2}$/.test(date)
@@ -194,7 +262,9 @@ export class EditRequest implements OnInit {
       new Date(date);
 
     if (
-      isNaN(parsedDate.getTime())
+      isNaN(
+        parsedDate.getTime()
+      )
     ) {
 
       return '';
@@ -218,10 +288,14 @@ export class EditRequest implements OnInit {
 
   }
 
-  isInvalid(controlName: string): boolean {
+  isInvalid(
+    controlName: string
+  ): boolean {
 
     const control =
-      this.editForm.get(controlName);
+      this.editForm.get(
+        controlName
+      );
 
     return !!(
       control &&
@@ -236,15 +310,14 @@ export class EditRequest implements OnInit {
 
   saveChanges(): void {
 
-    this.errorMessage = '';
     this.successMessage = '';
+    this.errorMessage = '';
 
     if (this.editForm.invalid) {
 
       this.editForm.markAllAsTouched();
 
       return;
-
     }
 
     if (!this.request) {
@@ -253,32 +326,36 @@ export class EditRequest implements OnInit {
         'Request data is not available.';
 
       return;
-
     }
 
     this.saving = true;
 
-    const value =
+    const formValue =
       this.editForm.value;
 
     const updatedData = {
 
       wasteType:
-        value.wasteType,
+        formValue.wasteType,
 
       quantity:
-        Number(value.quantity),
+        Number(formValue.quantity),
 
       pickupAddress:
-        value.pickupAddress,
+        formValue.pickupAddress,
 
       preferredDate:
-        value.preferredDate,
+        formValue.preferredDate,
 
       notes:
-        value.notes || ''
+        formValue.notes || ''
 
     };
+
+    console.log(
+      'UPDATING REQUEST:',
+      updatedData
+    );
 
     this.http
       .patch<RequestItem>(
@@ -289,45 +366,56 @@ export class EditRequest implements OnInit {
 
         timeout(5000),
 
-        catchError(error => {
+        finalize(() => {
+
+          this.saving = false;
+
+          this.cdr.detectChanges();
+
+        })
+
+      )
+      .subscribe({
+
+        next: updatedRequest => {
+
+          console.log(
+            'REQUEST UPDATED:',
+            updatedRequest
+          );
+
+          this.request =
+            updatedRequest;
+
+          this.successMessage =
+            'Request updated successfully.';
+
+          this.cdr.detectChanges();
+
+          setTimeout(() => {
+
+            this.router.navigate([
+              '/request-details',
+              updatedRequest.id
+            ]);
+
+          }, 800);
+
+        },
+
+        error: error => {
 
           console.error(
             'UPDATE ERROR:',
             error
           );
 
-          this.saving = false;
-
           this.errorMessage =
             'Could not update the request.';
 
-          return of(null);
+          this.cdr.detectChanges();
 
-        })
-
-      )
-      .subscribe(updatedRequest => {
-
-        if (!updatedRequest) {
-          return;
         }
-
-        this.request =
-          updatedRequest;
-
-        this.saving = false;
-
-        this.successMessage =
-          'Request updated successfully.';
-
-        setTimeout(() => {
-
-          this.router.navigate([
-            '/request-details',
-            updatedRequest.id
-          ]);
-
-        }, 800);
 
       });
 
