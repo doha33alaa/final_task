@@ -242,66 +242,14 @@
           *ngIf="citizens.length > 0"
         >
 
-          <div
-            class="citizen-card"
+          <app-citizen-points
             *ngFor="let user of citizens"
+            [user]="user"
+            [adding]="addingPoints[user.id]"
+            [message]="pointsMessage[user.id]"
+            (addPointsEvent)="addPoints(user, $event)"
           >
-
-            <div class="citizen-avatar">
-              {{ user.name.charAt(0).toUpperCase() }}
-            </div>
-
-            <div class="citizen-info">
-
-              <h3>
-                {{ user.name }}
-              </h3>
-
-              <p>
-                {{ user.email }}
-              </p>
-
-              <div class="citizen-bottom">
-
-                <span class="role">
-                  citizen
-                </span>
-
-                <strong>
-                  {{ user.points || 0 }} points
-                </strong>
-
-              </div>
-
-              <div class="points-control">
-
-                <input
-                  type="number"
-                  min="1"
-                  placeholder="Points"
-                  [(ngModel)]="pointsToAdd[user.id]"
-                >
-
-                <button
-                  type="button"
-                  (click)="addPoints(user)"
-                  [disabled]="addingPoints[user.id]"
-                >
-                  {{ addingPoints[user.id] ? 'Adding...' : 'Add Points' }}
-                </button>
-
-              </div>
-
-              <p
-                class="points-message"
-                *ngIf="pointsMessage[user.id]"
-              >
-                {{ pointsMessage[user.id] }}
-              </p>
-
-            </div>
-
-          </div>
+          </app-citizen-points>
 
         </div>
 

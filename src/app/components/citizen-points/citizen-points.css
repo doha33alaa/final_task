@@ -1,0 +1,97 @@
+.citizen-card {
+  border: 1px solid #e7ebe9;
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.citizen-avatar {
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #dff5e7;
+  color: #087c3b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.citizen-info {
+  flex: 1;
+}
+
+.citizen-info h3 {
+  margin: 0 0 5px;
+  font-size: 15px;
+}
+
+.citizen-info p {
+  margin: 0 0 13px;
+  color: #7a857f;
+  font-size: 12px;
+  word-break: break-word;
+}
+
+.citizen-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.role {
+  background: #e1f5e8;
+  color: #07843d;
+  padding: 4px 8px;
+  border-radius: 15px;
+  font-size: 11px;
+}
+
+.citizen-bottom strong {
+  color: #07843d;
+  font-size: 13px;
+}
+
+.points-control {
+  display: flex;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.points-control input {
+  width: 90px;
+  padding: 9px;
+  border: 1px solid #d9e2dc;
+  border-radius: 7px;
+  outline: none;
+}
+
+.points-control input:focus {
+  border-color: #07843d;
+}
+
+.points-control button {
+  border: none;
+  background: #07843d;
+  color: white;
+  padding: 9px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.points-control button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.points-message {
+  margin-top: 8px !important;
+  color: #07843d !important;
+  font-size: 12px !important;
+}

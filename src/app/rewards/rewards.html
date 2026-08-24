@@ -6,6 +6,7 @@
 
       <button
         class="btn btn-light"
+        type="button"
         (click)="goToDashboard()">
 
         <i class="bx bx-arrow-back"></i>
@@ -30,7 +31,9 @@
 
   </nav>
 
+
   <main class="container py-4">
+
 
     <div class="mb-4">
 
@@ -48,23 +51,6 @@
 
     </div>
 
-    <div
-      *ngIf="loading"
-      class="card border-0 shadow-sm">
-
-      <div class="card-body text-center py-5">
-
-        <div
-          class="spinner-border text-success mb-3">
-        </div>
-
-        <p class="text-muted mb-0">
-          Loading rewards...
-        </p>
-
-      </div>
-
-    </div>
 
     <div
       *ngIf="errorMessage"
@@ -74,7 +60,11 @@
 
     </div>
 
-    <div *ngIf="!loading && !errorMessage">
+
+    <div *ngIf="!errorMessage">
+
+
+      <!-- AVAILABLE POINTS -->
 
       <div class="card border-0 shadow-sm points-card mb-4">
 
@@ -99,7 +89,9 @@
                   </p>
 
                   <h2 class="fw-bold text-success mb-1">
-                    {{ user.points }}
+
+                    {{ user.points || 0 }}
+
                   </h2>
 
                   <small class="text-muted">
@@ -112,10 +104,12 @@
 
             </div>
 
+
             <div class="col-md-4 text-md-end mt-3 mt-md-0">
 
               <button
                 class="btn btn-outline-success"
+                type="button"
                 (click)="goToMyPoints()">
 
                 <i class="bx bx-coin-stack"></i>
@@ -131,19 +125,33 @@
 
       </div>
 
+
+      <!-- REDEEM MESSAGE -->
+
       <div
         *ngIf="redeemMessage"
         class="alert"
-        [ngClass]="redeemSuccess ? 'alert-success' : 'alert-warning'">
+        [ngClass]="
+          redeemSuccess
+            ? 'alert-success'
+            : 'alert-warning'
+        ">
 
         <i
           class="bx"
-          [ngClass]="redeemSuccess ? 'bx-check-circle' : 'bx-info-circle'">
+          [ngClass]="
+            redeemSuccess
+              ? 'bx-check-circle'
+              : 'bx-info-circle'
+          ">
         </i>
 
         {{ redeemMessage }}
 
       </div>
+
+
+      <!-- REWARDS -->
 
       <div class="row g-4">
 
@@ -154,6 +162,7 @@
           <div
             class="card reward-card border-0 shadow-sm h-100">
 
+
             <div class="reward-image-wrapper">
 
               <img
@@ -163,22 +172,34 @@
 
             </div>
 
+
             <div class="card-body d-flex flex-column">
 
               <h5 class="fw-bold mb-2">
+
                 {{ reward.title }}
+
               </h5>
 
+
               <p class="text-muted small flex-grow-1">
+
                 {{ reward.description }}
+
               </p>
+
 
               <div
                 class="d-flex justify-content-between align-items-center mb-3">
 
-                <span class="badge bg-success reward-points">
+
+                <span
+                  class="badge bg-success reward-points">
+
                   {{ reward.points }} Points
+
                 </span>
+
 
                 <span
                   *ngIf="canRedeem(reward)"
@@ -188,27 +209,38 @@
 
                 </span>
 
+
                 <span
                   *ngIf="!canRedeem(reward)"
                   class="locked-text">
 
                   <i class="bx bx-lock-alt"></i>
-                  {{ getMissingPoints(reward) }} more
+
+                  {{ getMissingPoints(reward) }}
+                  more
 
                 </span>
 
+
               </div>
+
 
               <button
                 class="btn btn-success w-100"
+                type="button"
                 [disabled]="!canRedeem(reward)"
                 (click)="redeemReward(reward)">
 
                 <i class="bx bx-gift"></i>
 
-                {{ canRedeem(reward) ? 'Redeem Reward' : 'Locked' }}
+                {{
+                  canRedeem(reward)
+                    ? 'Redeem Reward'
+                    : 'Locked'
+                }}
 
               </button>
+
 
             </div>
 
@@ -217,6 +249,7 @@
         </div>
 
       </div>
+
 
     </div>
 

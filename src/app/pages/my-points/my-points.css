@@ -1,95 +1,319 @@
-.points-page {
+.my-points-page {
   min-height: 100vh;
-  background: #f5f7f6;
-  color: #111827;
+  background: #f5f8f7;
+  color: #102a43;
+}
+
+/* Navbar */
+.navbar {
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
 }
 
 .logo-image {
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   object-fit: contain;
 }
 
-.points-stat-card {
-  border-radius: 12px;
+.navbar .text-success {
+  color: #008f4c !important;
 }
 
-.stat-icon {
+/* Main Content */
+.my-points-page main {
+  max-width: 1150px;
+}
+
+/* Breadcrumb */
+.breadcrumb-custom {
+  color: #008f4c;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.breadcrumb-custom span {
+  color: #6b7280;
+}
+
+/* Page Title */
+.my-points-page h1 {
+  color: #082b52;
+  font-size: 42px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.my-points-page .page-description {
+  color: #526581;
+  font-size: 16px;
+}
+
+/* Statistics Cards */
+.points-stat-card {
+  background: #ffffff;
+  border: none;
+  border-radius: 14px;
+  min-height: 125px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.points-stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.09);
+}
+
+.points-stat-card .card-body {
+  padding: 20px;
+}
+
+.points-stat-card .stat-title {
+  color: #526581;
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.points-stat-card .stat-value {
+  color: #008f4c;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Icons */
+.points-icon {
   width: 50px;
   height: 50px;
   border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-.stat-icon i {
   font-size: 25px;
 }
 
-.stat-icon.green {
-  background: #e4f6e9;
-  color: #198754;
+.points-icon.green {
+  background: #e2f5ea;
+  color: #008f4c;
 }
 
-.stat-icon.blue {
-  background: #e8f1ff;
-  color: #0d6efd;
+.points-icon.blue {
+  background: #e6efff;
+  color: #1677ff;
 }
 
-.stat-icon.orange {
-  background: #fff1df;
-  color: #fd7e14;
+.points-icon.orange {
+  background: #fff0dc;
+  color: #ff8617;
 }
 
-.stat-icon.purple {
-  background: #f0e8ff;
-  color: #6f42c1;
+.points-icon.purple {
+  background: #f0e6ff;
+  color: #7b3fe4;
 }
 
-.points-page .card {
-  border-radius: 12px;
+/* Next Reward Card */
+.next-reward-card {
+  background: #ffffff;
+  border: none;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
 }
 
-.points-page .progress {
-  background-color: #e9ecef;
-  border-radius: 10px;
+.next-reward-card h2 {
+  color: #102a43;
+  font-size: 21px;
+  font-weight: 700;
 }
 
-.points-page .progress-bar {
-  border-radius: 10px;
+.next-reward-card p {
+  color: #526581;
 }
 
-.points-page .table {
+.reward-points-badge {
+  background: #168f57;
+  color: #ffffff;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Progress */
+.progress {
+  height: 9px;
+  background: #e4e8ec;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  background: #079447;
+  border-radius: 20px;
+  transition: width 0.4s ease;
+}
+
+.progress-label {
+  color: #526581;
+  font-size: 13px;
+}
+
+/* Points History */
+.points-history-card {
+  background: #ffffff;
+  border: none;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+.points-history-card .card-header {
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 20px;
+}
+
+.points-history-card h2 {
+  color: #102a43;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.points-history-card p {
+  color: #526581;
   margin-bottom: 0;
 }
 
-.points-page .table th {
-  font-size: 13px;
+/* History Items */
+.history-item {
+  padding: 18px 20px;
+  border-bottom: 1px solid #edf0f2;
+}
+
+.history-item:last-child {
+  border-bottom: none;
+}
+
+.history-icon {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: #e3f6eb;
+  color: #008f4c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.history-description {
+  color: #102a43;
   font-weight: 600;
-  color: #495057;
+  margin-bottom: 3px;
 }
 
-.points-page .table td {
-  font-size: 14px;
+.history-date {
+  color: #7b8794;
+  font-size: 13px;
 }
 
-.empty-icon {
-  font-size: 55px;
-  color: #198754;
+.history-points {
+  color: #008f4c;
+  font-size: 16px;
+  font-weight: 700;
 }
 
-.points-page .badge {
-  font-weight: 500;
+/* Empty State */
+.empty-history {
+  padding: 55px 20px;
+  text-align: center;
+  color: #7b8794;
 }
 
+.empty-history i {
+  font-size: 45px;
+  color: #008f4c;
+  margin-bottom: 12px;
+}
+
+/* Buttons */
+.btn-outline-success {
+  border-color: #008f4c;
+  color: #008f4c;
+}
+
+.btn-outline-success:hover {
+  background: #008f4c;
+  border-color: #008f4c;
+  color: #ffffff;
+}
+
+.btn-success {
+  background: #008f4c;
+  border-color: #008f4c;
+}
+
+.btn-success:hover {
+  background: #007a40;
+  border-color: #007a40;
+}
+
+/* Loading */
+.loading-container {
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.loading-container .spinner-border {
+  color: #008f4c !important;
+}
+
+/* Error */
+.alert-danger {
+  border-radius: 10px;
+}
+
+/* Responsive */
 @media (max-width: 768px) {
-  .points-page .container {
-    padding-left: 14px;
-    padding-right: 14px;
+
+  .my-points-page h1 {
+    font-size: 32px;
   }
 
   .points-stat-card {
-    min-height: 120px;
+    min-height: 110px;
+  }
+
+  .next-reward-card .card-body {
+    padding: 18px;
+  }
+
+  .history-item {
+    padding: 15px;
+  }
+}
+
+@media (max-width: 576px) {
+
+  .my-points-page h1 {
+    font-size: 28px;
+  }
+
+  .logo-image {
+    width: 36px;
+    height: 36px;
+  }
+
+  .points-stat-card .stat-value {
+    font-size: 26px;
+  }
+
+  .points-icon {
+    width: 44px;
+    height: 44px;
+    font-size: 21px;
   }
 }

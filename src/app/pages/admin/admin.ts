@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
+import { CitizenPoints } from '../../components/citizen-points/citizen-points';
 
 interface User {
   id: number;
@@ -37,7 +38,8 @@ interface WasteCategory {
   standalone: true,
   imports: [
     CommonModule,
-    FormsModule
+    FormsModule,
+    CitizenPoints
   ],
   templateUrl: './admin.html',
   styleUrl: './admin.css'
@@ -53,7 +55,6 @@ export class Admin implements OnInit {
   loading = false;
   errorMessage = '';
 
-  pointsToAdd: { [key: number]: number | null } = {};
   addingPoints: { [key: number]: boolean } = {};
   pointsMessage: { [key: number]: string } = {};
 
@@ -148,11 +149,7 @@ export class Admin implements OnInit {
     return user?.name || 'Unknown User';
   }
 
-  addPoints(user: User): void {
-
-    const points = Number(
-      this.pointsToAdd[user.id]
-    );
+  addPoints(user: User, points: number): void {
 
     if (!points || points <= 0) {
 
@@ -180,8 +177,6 @@ export class Admin implements OnInit {
         next: updatedUser => {
 
           user.points = updatedUser.points;
-
-          this.pointsToAdd[user.id] = null;
 
           this.pointsMessage[user.id] =
             `${points} points added successfully.`;
