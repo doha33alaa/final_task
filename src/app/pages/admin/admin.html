@@ -1,1 +1,359 @@
-<p>admin works!</p>
+<div class="admin-page">
+
+  <header class="admin-header">
+
+    <div class="brand">
+
+      <img
+        src="images/logo.png"
+        alt="Smart Waste"
+        class="logo"
+      >
+
+      <div class="brand-text">
+        <h2>SMART WASTE</h2>
+        <span>MANAGEMENT</span>
+      </div>
+
+    </div>
+
+    <button
+      class="logout-btn"
+      type="button"
+      (click)="logout()"
+    >
+      <span>↪</span>
+      Logout
+    </button>
+
+  </header>
+
+  <main class="admin-content">
+
+    <div class="page-title">
+
+      <div>
+        <h1>Admin Dashboard</h1>
+        <p>Manage Smart Waste Management System</p>
+      </div>
+
+      <button
+        class="refresh-btn"
+        type="button"
+        (click)="loadDashboard()"
+      >
+        ↻ Refresh
+      </button>
+
+    </div>
+
+    <div
+      class="error-box"
+      *ngIf="errorMessage"
+    >
+      <p>{{ errorMessage }}</p>
+
+      <button
+        type="button"
+        (click)="loadDashboard()"
+      >
+        Try Again
+      </button>
+    </div>
+
+    <div class="dashboard-data">
+
+      <section class="stats-grid">
+
+        <div class="stat-card">
+
+          <div class="stat-icon">
+            👥
+          </div>
+
+          <div>
+            <span>Total Citizens</span>
+            <strong>{{ totalCitizens }}</strong>
+          </div>
+
+        </div>
+
+        <div class="stat-card">
+
+          <div class="stat-icon">
+            📋
+          </div>
+
+          <div>
+            <span>Total Requests</span>
+            <strong>{{ totalRequests }}</strong>
+          </div>
+
+        </div>
+
+        <div class="stat-card">
+
+          <div class="stat-icon">
+            ⏱
+          </div>
+
+          <div>
+            <span>Pending</span>
+            <strong>{{ pendingRequests }}</strong>
+          </div>
+
+        </div>
+
+        <div class="stat-card">
+
+          <div class="stat-icon">
+            ✓
+          </div>
+
+          <div>
+            <span>Completed</span>
+            <strong>{{ completedRequests }}</strong>
+          </div>
+
+        </div>
+
+        <div class="stat-card">
+
+          <div class="stat-icon">
+            ✕
+          </div>
+
+          <div>
+            <span>Cancelled</span>
+            <strong>{{ cancelledRequests }}</strong>
+          </div>
+
+        </div>
+
+      </section>
+
+      <section class="section-card">
+
+        <div class="section-header">
+
+          <div>
+            <h2>Waste Collection Requests</h2>
+            <p>
+              Manage requests submitted by citizens
+            </p>
+          </div>
+
+        </div>
+
+        <div
+          class="empty-state"
+          *ngIf="requests.length === 0"
+        >
+          No requests found.
+        </div>
+
+        <div
+          class="table-wrapper"
+          *ngIf="requests.length > 0"
+        >
+
+          <table>
+
+            <thead>
+
+              <tr>
+                <th>ID</th>
+                <th>Citizen</th>
+                <th>Waste Type</th>
+                <th>Quantity</th>
+                <th>Address</th>
+                <th>Date</th>
+                <th>Status</th>
+              </tr>
+
+            </thead>
+
+            <tbody>
+
+              <tr
+                *ngFor="let request of requests"
+              >
+
+                <td>
+                  {{ request.id }}
+                </td>
+
+                <td>
+                  {{ getUserName(request.userId) }}
+                </td>
+
+                <td>
+                  {{ request.wasteType }}
+                </td>
+
+                <td>
+                  {{ request.quantity }} kg
+                </td>
+
+                <td>
+                  {{ request.pickupAddress }}
+                </td>
+
+                <td>
+                  {{ request.preferredDate }}
+                </td>
+
+                <td>
+
+                  <span
+                    class="status"
+                    [ngClass]="request.status"
+                  >
+                    {{ request.status }}
+                  </span>
+
+                </td>
+
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </section>
+
+      <section class="section-card">
+
+        <div class="section-header">
+
+          <div>
+            <h2>Citizens</h2>
+            <p>
+              Manage citizen accounts and points
+            </p>
+          </div>
+
+        </div>
+
+        <div
+          class="citizens-grid"
+          *ngIf="citizens.length > 0"
+        >
+
+          <div
+            class="citizen-card"
+            *ngFor="let user of citizens"
+          >
+
+            <div class="citizen-avatar">
+              {{ user.name.charAt(0).toUpperCase() }}
+            </div>
+
+            <div class="citizen-info">
+
+              <h3>
+                {{ user.name }}
+              </h3>
+
+              <p>
+                {{ user.email }}
+              </p>
+
+              <div class="citizen-bottom">
+
+                <span class="role">
+                  citizen
+                </span>
+
+                <strong>
+                  {{ user.points || 0 }} points
+                </strong>
+
+              </div>
+
+              <div class="points-control">
+
+                <input
+                  type="number"
+                  min="1"
+                  placeholder="Points"
+                  [(ngModel)]="pointsToAdd[user.id]"
+                >
+
+                <button
+                  type="button"
+                  (click)="addPoints(user)"
+                  [disabled]="addingPoints[user.id]"
+                >
+                  {{ addingPoints[user.id] ? 'Adding...' : 'Add Points' }}
+                </button>
+
+              </div>
+
+              <p
+                class="points-message"
+                *ngIf="pointsMessage[user.id]"
+              >
+                {{ pointsMessage[user.id] }}
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div
+          class="empty-state"
+          *ngIf="citizens.length === 0"
+        >
+          No citizens found.
+        </div>
+
+      </section>
+
+      <section class="section-card">
+
+        <div class="section-header">
+
+          <div>
+            <h2>Waste Categories</h2>
+            <p>
+              Available recyclable materials
+            </p>
+          </div>
+
+        </div>
+
+        <div class="categories-grid">
+
+          <div
+            class="category-card"
+            *ngFor="let category of wasteCategories"
+          >
+
+            <h3>
+              {{ category.name }}
+            </h3>
+
+            <strong>
+              {{ category.pointsPerKg }} points / kg
+            </strong>
+
+            <p>
+              {{ category.description }}
+            </p>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </div>
+
+  </main>
+
+</div>

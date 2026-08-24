@@ -88,4 +88,10 @@ export const routes: Routes = [
   path: 'requests/edit/:id',
   component: EditRequest
 },
+{
+  path: 'admin',
+  loadComponent: () =>
+    import('./pages/admin/admin')
+      .then(m => m.Admin)
+},
 ];

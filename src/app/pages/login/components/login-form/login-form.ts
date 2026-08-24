@@ -18,9 +18,10 @@ import { Auth } from '../../../../services/auth';
     RouterLink
   ],
   templateUrl: './login-form.html',
-  styleUrl: './login-form.css',
+  styleUrl: './login-form.css'
 })
 export class LoginForm {
+
   loginForm: FormGroup;
   isLoading = false;
   errorMessage = '';
@@ -30,40 +31,93 @@ export class LoginForm {
     private auth: Auth,
     private router: Router
   ) {
+
     this.loginForm = this.fb.group({
-      email: ['', [Validators.required, Validators.email]],
-      password: ['', [Validators.required, Validators.minLength(6)]],
+      email: [
+        '',
+        [
+          Validators.required,
+          Validators.email
+        ]
+      ],
+      password: [
+        '',
+        [
+          Validators.required,
+          Validators.minLength(6)
+        ]
+      ]
     });
   }
 
   onSubmit(): void {
+
     if (this.loginForm.invalid) {
+
       this.loginForm.markAllAsTouched();
+
       return;
     }
 
     this.isLoading = true;
     this.errorMessage = '';
 
-    const { email, password } = this.loginForm.value;
+    const {
+      email,
+      password
+    } = this.loginForm.value;
 
-    this.auth.login(email, password).subscribe({
-next: () => {
-  this.isLoading = false;
+    this.auth
+      .login(email, password)
+      .subscribe({
 
-  localStorage.setItem('userEmail', email);
+        next: (user) => {
 
-  this.router.navigate(['/dashboard']);
-},
-      error: (error) => {
-        this.isLoading = false;
+          this.isLoading = false;
 
-        if (error.status === 400) {
-          this.errorMessage = 'Invalid email or password.';
-        } else {
-          this.errorMessage = 'Something went wrong. Please try again.';
+          if (user.role === 'admin') {
+
+            this.router.navigate([
+              '/admin'
+            ]);
+
+            return;
+          }
+
+          if (user.role === 'collector') {
+
+            this.router.navigate([
+              '/collector'
+            ]);
+
+            return;
+          }
+
+          this.router.navigate([
+            '/dashboard'
+          ]);
+        },
+
+        error: (error) => {
+
+          this.isLoading = false;
+
+          console.error(
+            'Login error:',
+            error
+          );
+
+          if (error.status === 400) {
+
+            this.errorMessage =
+              'Invalid email or password.';
+
+          } else {
+
+            this.errorMessage =
+              'Something went wrong. Please try again.';
+          }
         }
-      },
-    });
+      });
   }
 }

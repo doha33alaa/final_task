@@ -5,7 +5,7 @@
       "password": "$2a$10$utX2bxPjTk067Z6P5dWIp.e.GGUQPmc6GyaTDA4My6.vatAGahkhC",
       "name": "Doha Test",
       "role": "citizen",
-      "points": 0,
+      "points": 1,
       "id": 1
     },
     {
@@ -13,7 +13,7 @@
       "password": "$2a$10$3SbzBeXwDacW1zIWT//DUez6HxTEyJAXDBwWvfOmjtdmFym1Tyi7S",
       "name": "doha",
       "role": "citizen",
-      "points": 0,
+      "points": 25,
       "id": 2
     },
     {
@@ -21,7 +21,7 @@
       "password": "$2a$10$qkSkL9GG9lt1tQC7q6dZe.9HMcQm5shnInCTqsqVxxz6rpQ7oybOG",
       "name": "Doha Test 2",
       "role": "citizen",
-      "points": 0,
+      "points": 10,
       "id": 3
     },
     {
@@ -31,6 +31,21 @@
       "role": "citizen",
       "points": 0,
       "id": 4
+    },
+    {
+      "email": "soso@gmail.com",
+      "password": "$2a$10$g/XRJp6c7V6LN4riWTJ7DeB2CXNxxI1IhPGq11sdMWRHuEheF5NnW",
+      "name": "soso",
+      "role": "citizen",
+      "points": 0,
+      "id": 5
+    },
+    {
+      "email": "admin@test.com",
+      "password": "$2a$10$32zUJeShvmBsCVB.q2xFNOjzYPWNm6xKllrft83iQ0TcRdzky0gAe",
+      "name": "Admin",
+      "role": "admin",
+      "id": 6
     }
   ],
   "wasteCategories": [
